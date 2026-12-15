@@ -12,9 +12,9 @@ export function ProductCard({product}:{product:Product}){
  const purchasable=canPurchase(product);
  return <article className="product-card">
   <Link className="product-image" href={"/producto/"+product.slug} aria-label={"Ver "+product.name}><ProductImage product={product}/></Link>
-  <div className="product-info"><div className="vehicle-name">{product.vehicle}</div><Link href={"/producto/"+product.slug} className="product-name">{product.name}</Link>
+  <div className="product-info"><Link href={"/producto/"+product.slug} className="product-name">{product.name}</Link><div className="vehicle-name">{product.vehicle}</div>
    {product.manufacturerReference&&<small className="product-reference">Ref. {product.manufacturerReference}</small>}
-   <p className="product-desc">{product.type==="kit"?"Incluye cuatro filtros":"Confirmá aplicación y disponibilidad"}</p>
+   
    {purchasable?<><div className="price-label">PRECIO CONTADO</div><strong className="price">{gs(product.price!)}</strong></>:<strong className="price price-pending">Consultar precio</strong>}
    <div className="product-buttons">
     {purchasable?<button type="button" onClick={()=>{add(product.slug);setAdded(true)}}>{added?<Check size={16}/>:<ShoppingBag size={16}/>} {added?"Agregado":"Agregar"}</button>:<PriceConsult product={product} compact/>}
