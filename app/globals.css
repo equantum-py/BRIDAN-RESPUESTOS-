@@ -494,3 +494,109 @@ body{background:var(--white);color:var(--ink)}
 .checkout-confirm-actions>a{flex:1;min-width:180px}
 @media(max-width:767px){.checkout-shell{padding:0 12px 30px}.checkout-top{min-height:62px}.checkout-logo{font-size:21px}.checkout-warning{margin:12px auto}.checkout-layout{display:flex;flex-direction:column;gap:15px}.checkout-form-column,.checkout-summary{width:100%}.checkout-panel{padding:14px}.checkout-panel h2{font-size:17px;margin-bottom:13px}.checkout-fields{grid-template-columns:1fr;gap:10px}.checkout-choices{gap:7px}.checkout-choices label{padding:9px;font-size:11px}.checkout-summary{position:static;padding:14px}.checkout-desktop-lines{display:none}.checkout-mobile-summary{display:block}.checkout-mobile-summary summary{list-style:none;display:flex;justify-content:space-between;font-size:14px;font-weight:700;cursor:pointer}.checkout-mobile-summary summary::-webkit-details-marker{display:none}.checkout-mobile-summary[open] summary{margin-bottom:10px}.checkout-summary>.checkout-primary{position:sticky;bottom:0;z-index:2}.checkout-confirm{padding:42px 12px}.cart-drawer{width:min(100%,420px)}}
 @media(max-width:360px){.checkout-choices label{font-size:10px;gap:5px}.checkout-choices svg{width:16px}}
+
+
+/* BRIDAN | POSCOMPRA: estilos exclusivos de la confirmación, sin tocar Home ni checkout. */
+.postbuy-page{max-width:1270px;padding:24px 24px 45px;margin:0 auto;color:#20242B;font-family:Inter,system-ui,sans-serif}
+.postbuy-hero{position:relative;display:flex;overflow:hidden;background:#14243A;color:#fff;border-radius:5px;min-height:210px;padding:26px 32px}
+.postbuy-hero:before{position:absolute;content:"";width:5px;top:0;bottom:0;left:0;background:#E71E40}
+.postbuy-hero-copy{position:relative;z-index:1;max-width:880px;width:100%}
+.postbuy-identity{display:flex;align-items:center;gap:8px;margin-bottom:19px}
+.postbuy-identity-mark{display:grid;place-items:center;width:33px;height:33px;font-size:22px;font-weight:800;border:2px solid #fff;letter-spacing:-2px}
+.postbuy-identity-mark span{color:#E71E40}
+.postbuy-identity>b,.postbuy-identity>span:nth-child(2){display:flex;flex-direction:column}
+.postbuy-identity b{font-size:15px;line-height:1;font-weight:800}
+.postbuy-identity small{font-size:7px;letter-spacing:2px;margin-top:3px}
+.postbuy-identity em{font-style:normal;margin-left:14px;color:#ced8e5;font-size:10px;font-weight:700;letter-spacing:.5px}
+.postbuy-heading-row{display:flex;align-items:flex-start;gap:16px}
+.postbuy-status-icon{width:44px;height:44px;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center;flex:none}
+.postbuy-heading-row h1{font-size:clamp(23px,2.3vw,30px);line-height:1.15;font-weight:800;letter-spacing:-.8px;margin:0 0 9px}
+.postbuy-heading-row p{font-size:13px;line-height:1.6;max-width:620px;color:#e5eaf0;margin:0}
+.postbuy-topmeta{display:flex;gap:12px;align-items:center;margin:20px 0 0 60px;flex-wrap:wrap;font-size:12px}
+.postbuy-topmeta b{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.4px;margin-left:6px;user-select:all}
+.postbuy-status{display:inline-block;border-radius:3px;padding:5px 8px;font-size:11px;font-weight:700;white-space:normal}
+.postbuy-topmeta .postbuy-status{background:#ffffff17;border:1px solid #ffffff49;color:#fff}
+.postbuy-status-approved{color:#195641;background:#EAF5EF}
+.postbuy-status-pending{color:#875B17;background:#FFF5E3}
+.postbuy-status-rejected,.postbuy-status-error{color:#98243D;background:#FDECF0}
+.postbuy-hero-art{position:absolute;right:18px;bottom:-38px;width:265px;height:225px;opacity:.20;transform:rotate(-12deg);pointer-events:none}
+.postbuy-tool-circle{width:180px;height:180px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}
+.postbuy-tool-stroke{position:absolute;width:185px;height:2px;right:0;top:85px;background:#fff}.postbuy-tool-stroke.second{top:110px;width:120px}
+.postbuy-demo-notice{display:flex;align-items:center;gap:9px;padding:11px 13px;background:#F4F5F7;font-size:12px;font-weight:600;margin:13px 0 23px;border-left:3px solid #E71E40;color:#14243A}
+.postbuy-mobile-total{display:none}
+.postbuy-section-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.postbuy-section-header h2,.postbuy-products h2,.postbuy-summary h2{font-size:18px;font-weight:800;color:#14243A;letter-spacing:-.3px;margin:0}
+.postbuy-section-header span{font-size:11px;color:#5C6572}
+.postbuy-progress{margin:0 0 26px}
+.postbuy-stage-list{padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;border:1px solid #DDE1E6;border-radius:5px;background:#fff}
+.postbuy-stage-list:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.postbuy-stage-list li{position:relative;padding:16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;min-width:0;color:#5C6572;font-size:12px}
+.postbuy-stage-list li:not(:last-child):after{content:"";position:absolute;top:32px;left:calc(50% + 27px);right:calc(-50% + 27px);height:2px;background:#DDE1E6}
+.postbuy-stage-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid #CCD5DE;border-radius:50%;background:#F4F5F7;color:#798896}
+.postbuy-stage-list li.completed{color:#14243A;font-weight:700}
+.postbuy-stage-list li.completed .postbuy-stage-icon{background:#14243A;color:#fff;border-color:#14243A}
+.postbuy-stage-list small{font-size:10px;color:#5C6572}
+.postbuy-content{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;align-items:start}
+.postbuy-products h2,.postbuy-summary h2{margin-bottom:15px}
+.postbuy-product-list{display:flex;flex-direction:column;gap:9px}
+.postbuy-product{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #DDE1E6;border-radius:5px;min-width:0}
+.postbuy-product-image{width:90px;height:78px;flex:0 0 90px;background:#F4F5F7;overflow:hidden;display:grid;place-items:center;border-radius:3px}
+.postbuy-product-image .illustration{min-height:0;height:100%}
+.postbuy-product-image .product-visual img{width:100%;height:100%;object-fit:contain}
+.postbuy-product-image .product-illustration-label{display:none}
+.postbuy-product-copy{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.postbuy-product-copy strong{font-size:13px;font-weight:700;line-height:1.35}
+.postbuy-product-copy span,.postbuy-product-copy small{color:#5C6572;font-size:11px;line-height:1.25}
+.postbuy-product-price{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.postbuy-summary{border:1px solid #DDE1E6;background:#F4F5F7;padding:18px 20px;border-radius:5px}
+.postbuy-summary dl{margin:0}
+.postbuy-summary dl>div{display:flex;justify-content:space-between;gap:15px;padding:8px 0;font-size:12px;align-items:flex-start}
+.postbuy-summary dt{color:#5C6572}
+.postbuy-summary dd{margin:0;font-weight:700;max-width:62%;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.postbuy-summary-total{border-top:1px solid #C7CFD6;margin:12px 0 4px;padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.postbuy-summary-total>span{font-size:12px;font-weight:700}
+.postbuy-summary-total>strong{font-size:clamp(19px,2.1vw,27px);color:#14243A;font-variant-numeric:tabular-nums;white-space:nowrap}
+.postbuy-summary>small{color:#5C6572;font-size:11px}
+.postbuy-recovery{display:flex;align-items:center;gap:10px;border-left:3px solid #E71E40;background:#FFF5F7;padding:13px 16px;margin-bottom:22px}
+.postbuy-recovery p{font-size:12px;margin:0;flex:1;line-height:1.5}.postbuy-recovery a{font-size:12px;font-weight:700;color:#E71E40;display:flex;gap:5px;align-items:center}
+.postbuy-actions{display:flex;align-items:stretch;gap:10px;margin-top:25px;flex-wrap:wrap}
+.postbuy-actions>*{display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;border-radius:4px;font-size:12px;font-weight:700;padding:9px 15px;white-space:nowrap}
+.postbuy-actions>.checkout-primary{width:auto;min-width:180px}
+.postbuy-actions button,.postbuy-retry{border:1px solid #C7CFD6;background:#fff;color:#14243A;cursor:pointer}
+.postbuy-actions button:hover,.postbuy-retry:hover{background:#F4F5F7}
+.postbuy-action-feedback{font-size:12px;color:#14243A;margin:9px 0;min-height:17px}
+.postbuy-footnote{font-size:11px;color:#5C6572;line-height:1.5;margin:12px 0 0}
+.postbuy-empty{margin:auto}
+@media(max-width:767px){
+ .postbuy-page{padding:10px 12px 30px}
+ .postbuy-hero{padding:18px 17px;min-height:0}
+ .postbuy-identity{margin-bottom:15px}
+ .postbuy-identity em{font-size:8px;margin-left:4px}
+ .postbuy-heading-row{gap:10px}
+ .postbuy-status-icon{width:36px;height:36px}.postbuy-status-icon svg{width:24px}
+ .postbuy-heading-row h1{font-size:22px;line-height:1.16}
+ .postbuy-heading-row p{font-size:12px;line-height:1.5}
+ .postbuy-topmeta{margin:15px 0 0 46px;gap:6px}
+ .postbuy-hero-art{opacity:.08;right:-85px}
+ .postbuy-demo-notice{margin:10px 0 12px}
+ .postbuy-mobile-total{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;background:#F4F5F7;border:1px solid #DDE1E6;border-radius:4px;margin-bottom:16px;gap:8px}
+ .postbuy-mobile-total span{font-size:12px;font-weight:600}
+ .postbuy-mobile-total strong{font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .postbuy-section-header{display:block;margin-bottom:10px}
+ .postbuy-section-header span{display:block;margin-top:5px}
+ .postbuy-stage-list li{padding:10px 3px;gap:6px;font-size:10px}
+ .postbuy-stage-list li:not(:last-child):after{top:26px;left:calc(50% + 21px);right:calc(-50% + 21px)}
+ .postbuy-stage-icon{width:30px;height:30px}.postbuy-stage-icon svg{width:15px}
+ .postbuy-stage-list small{font-size:9px}
+ .postbuy-content{display:flex;flex-direction:column;gap:20px}
+ .postbuy-products,.postbuy-summary{width:100%}
+ .postbuy-summary{padding:15px}
+ .postbuy-product{gap:9px;padding:8px}
+ .postbuy-product-image{width:74px;height:70px;flex-basis:74px}
+ .postbuy-product-price{font-size:12px}
+ .postbuy-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .postbuy-actions>.checkout-primary{width:100%;grid-column:1/-1}
+ .postbuy-actions>*{font-size:11px;padding:9px 6px;white-space:normal;text-align:center}
+ .postbuy-recovery{display:block}.postbuy-recovery p{margin:8px 0}
+}
+@media(max-width:359px){.postbuy-topmeta{margin-left:0}.postbuy-product-price{font-size:11px}.postbuy-identity em{font-size:7px}}
