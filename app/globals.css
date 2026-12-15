@@ -253,3 +253,20 @@ body{background:var(--white);color:var(--ink)}
 .footer .footer-brand{display:inline-block}
 .footer .footer-grid .footer-whatsapp{display:inline-flex}
 @media(max-width:520px){.product-illustration-label{font-size:9px}.product-desc{margin:4px 0 8px}.whatsapp-floating{right:12px;bottom:12px;width:43px;height:43px}}
+
+/* BRIDAN: carrusel de marcas automotrices. No afecta otros bloques ni banners. */
+.brand-marquee-section{width:100%;padding:22px 0 16px;background:#fff;overflow:hidden}
+.brand-marquee-heading{margin-bottom:12px}
+.brand-marquee-heading h2{font-family:Inter,system-ui,sans-serif;font-size:23px;font-weight:700;margin:0;color:var(--ink);letter-spacing:-.5px}
+.brand-marquee-viewport{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x;scroll-behavior:auto}
+.brand-marquee-viewport::-webkit-scrollbar{display:none}
+.brand-logo-group{display:flex;flex:none;padding:0;margin:0;list-style:none}
+.brand-logo-item{display:flex;flex:0 0 calc(100vw / 10);height:82px;align-items:center;justify-content:center;min-width:0}
+.brand-logo-item>a,.brand-logo-static{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:8px 16px}
+.brand-logo-item img{display:block;max-width:88%;max-height:61px;width:auto;height:auto;object-fit:contain;filter:none}
+.brand-logo-item a:hover img{transform:scale(1.045)}
+.brand-logo-item a img{transition:transform .18s ease}
+@media(max-width:1579px){.brand-logo-item{flex-basis:calc(100vw / 8)}}
+@media(max-width:1023px){.brand-logo-item{flex-basis:calc(100vw / 5);height:72px}.brand-logo-item img{max-height:51px}}
+@media(max-width:600px){.brand-marquee-section{padding:18px 0 10px}.brand-marquee-heading h2{font-size:20px}.brand-logo-item{flex-basis:calc(100vw / 3.5);height:62px}.brand-logo-item img{max-height:43px;max-width:90%}.brand-logo-item>a,.brand-logo-static{padding:6px 11px}}
+@media(prefers-reduced-motion:reduce){.brand-logo-item a img{transition:none}}

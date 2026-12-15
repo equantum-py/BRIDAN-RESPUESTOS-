@@ -4,6 +4,7 @@ import {ArrowRight,Headset,ShieldCheck,Truck,Wrench} from "lucide-react";
 import {products} from "@/lib/products";
 import {ProductCard} from "@/components/product-card";
 import {CommercialBanner} from "@/components/commercial-banner";
+import {VehicleBrandCarousel} from "@/components/vehicle-brand-carousel";
 import {whatsappUrl} from "@/lib/contact";
 const categories=[
  {name:"Kits de mantenimiento",href:"/catalogo?categoria=Kits",image:"/products/kit-hilux.svg",detail:"4 filtros por kit"},
@@ -25,10 +26,7 @@ export default function Home(){
  <div className="category-grid">{categories.filter(c=>products.some(p=>c.href.includes(encodeURIComponent(p.category))||c.href.endsWith(p.category))).map(c=><Link href={c.href} key={c.name} className="category-visual"><span className="category-image"><Image src={c.image} alt={"Ilustración de "+c.name} width={260} height={177}/></span><strong>{c.name}</strong><small>{c.detail}</small></Link>)}</div></section>
  {kits.length>0&&<section className="wrap section" id="kits"><div className="section-heading"><div><span className="eyebrow">TU PRÓXIMO SERVICE</span><h2>Kits de mantenimiento</h2><p>Encontrá el kit y consultá la aplicación antes de comprar.</p></div><Link href="/catalogo?categoria=Kits" className="section-link">Ver todos <ArrowRight size={17}/></Link></div><div className="products-grid">{kits.map(p=><ProductCard key={p.slug} product={p}/>)}</div></section>}
  <CommercialBanner slot="secondary"/>
- <section className="wrap section brands-section" id="vehiculo"><div className="section-heading"><div><span className="eyebrow">REFERENCIAS DEL CATÁLOGO</span><h2>Explorá por marca de vehículo</h2><p>La búsqueda no garantiza compatibilidad técnica.</p></div></div><div className="vehicle-brands">
-  <Link href="/catalogo?q=Toyota" aria-label="Explorar referencias Toyota" className="brand-tile"><strong>TOYOTA</strong><small>Ver repuestos <ArrowRight size={14}/></small></Link>
-  <Link href="/catalogo?q=Volkswagen" aria-label="Explorar referencias Volkswagen" className="brand-tile"><strong>VOLKSWAGEN</strong><small>Ver repuestos <ArrowRight size={14}/></small></Link>
- </div></section>
+ <VehicleBrandCarousel/>
  {filters.length>0&&<section className="wrap section"><div className="section-heading"><div><span className="eyebrow">MANTENIMIENTO AUTOMOTRIZ</span><h2>Filtros destacados</h2><p>Precios de contado en guaraníes.</p></div><Link href="/catalogo" className="section-link">Ver catálogo <ArrowRight size={17}/></Link></div><div className="products-grid">{filters.map(p=><ProductCard key={p.slug} product={p}/>)}</div></section>}
  <section className="wrap section workshop-section"><div className="workshop-card"><div className="workshop-icon"><Wrench size={27}/></div><div><span className="eyebrow">BRIDAN PARA PROFESIONALES</span><h2>Soluciones para talleres mecánicos</h2><p>Consultá referencias y prepará tu próxima compra.</p></div><Link href="/talleres" className="workshop-action">Ver soluciones <ArrowRight size={18}/></Link></div></section>
  <section className="wrap assistance"><Headset size={28}/><div><h2>¿Necesitás ayuda para identificar un repuesto?</h2><p>Confirmá año, motorización y código de referencia antes de comprar.</p></div>{whatsappUrl&&<a className="cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <ArrowRight size={18}/></a>}</section>
