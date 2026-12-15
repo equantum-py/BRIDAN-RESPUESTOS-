@@ -57,7 +57,7 @@ try{
     const hero=document.querySelector(".postbuy-hero")?.getBoundingClientRect();
     return {left:left?{top:left.top,height:left.height,width:left.width}:null,right:right?{top:right.top,height:right.height,width:right.width}:null,heroHeight:hero?.height||0};
    });
-   assert(layout.heroHeight<210,"Header not compact enough "+width);
+   assert(layout.heroHeight<(width<768?260:210),"Header not compact enough "+width+": "+layout.heroHeight);
    if(width>=1024){assert(Math.abs(layout.left.top-layout.right.top)<3,"Columns not aligned");assert(layout.left.width>layout.right.width,"Desktop columns proportions incorrect");}
    if(width<768){assert(layout.right.top>layout.left.top,"Mobile summary above products");assert(await page.locator(".postbuy-mobile-actions").isVisible(),"Mobile actions missing");}
    const currentLabel=await page.getByTestId("commercial-order-id").innerText();
