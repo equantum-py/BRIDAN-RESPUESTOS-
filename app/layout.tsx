@@ -1,6 +1,8 @@
 import type {Metadata} from "next";
 import {CartProvider} from "@/components/cart";
 import {Header} from "@/components/header";
+import {Footer} from "@/components/footer";
+import {FloatingWhatsapp} from "@/components/whatsapp-contact";
 import "./globals.css";
 export const metadata:Metadata={title:{default:"BRIDAN REPUESTOS | Rendimiento que te acompaña",template:"%s | BRIDAN REPUESTOS"},description:"Kits de filtros y repuestos de mantenimiento para Toyota Hilux y Volkswagen Amarok en Paraguay."};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="es"><body><CartProvider><Header/><main>{children}</main><footer className="footer"><div className="wrap footer-grid"><div><b className="footer-brand">BRIDAN<span>.</span></b><p>Rendimiento que te acompaña.</p><p>Repuestos y soluciones para mantenimiento automotriz en Paraguay.</p></div><div><b>Catálogo</b><a href="/catalogo">Todos los repuestos</a><a href="/catalogo?categoria=Kits">Kits de mantenimiento</a><a href="/catalogo?categoria=Filtros%20de%20aceite">Filtros de aceite</a></div><div><b>Soluciones</b><a href="/talleres">Para talleres</a><a href="/#vehiculo">Buscar por vehículo</a><a href="/carrito">Mi carrito</a></div><div><b>Información</b><p>Paraguay</p><p>Confirmá disponibilidad y compatibilidad antes de comprar.</p></div></div><div className="footer-bottom"><div className="wrap">© BRIDAN REPUESTOS · Rendimiento que te acompaña.</div></div></footer></CartProvider></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="es-PY"><body><CartProvider><Header/><main>{children}</main><Footer/><FloatingWhatsapp/></CartProvider></body></html>}

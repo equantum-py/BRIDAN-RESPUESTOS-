@@ -1,4 +1,9 @@
-/** Configurar el número real del negocio en NEXT_PUBLIC_BRIDAN_WHATSAPP, sin + ni separadores. */
-const raw=(process.env.NEXT_PUBLIC_BRIDAN_WHATSAPP||"").replace(/\D/g,"");
-export const contactDisplay=raw?("+"+raw):null;
-export const whatsappUrl=raw.length>=10&&raw.length<=15?"https://wa.me/"+raw+"?text="+encodeURIComponent("Hola, quiero consultar por repuestos BRIDAN."):null;
+/** Los datos oficiales se configuran desde el despliegue, no desde código público. */
+const digits=(process.env.NEXT_PUBLIC_BRIDAN_WHATSAPP||"").replace(/\D/g,"");
+const valid=/^595\d{9}$/.test(digits);
+export const contactDisplay=valid?"+"+digits:null;
+export function getWhatsappUrl(message="Hola, quiero consultar por repuestos BRIDAN."){
+ if(!valid)return null;
+ return "https://wa.me/"+digits+"?text="+encodeURIComponent(message);
+}
+export const whatsappUrl=getWhatsappUrl();
