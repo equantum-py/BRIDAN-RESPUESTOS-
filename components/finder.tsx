@@ -1,9 +1,16 @@
 "use client";
 import {useRouter} from "next/navigation";
 import {useState,type FormEvent} from "react";
-import {CarFront,ChevronRight,Info} from "lucide-react";
+import {CarFront,Search,Info} from "lucide-react";
 export function Finder(){
  const router=useRouter(),[make,setMake]=useState(""),[model,setModel]=useState(""),[engine,setEngine]=useState("");
  const go=(e:FormEvent)=>{e.preventDefault();if(!model)return;router.push("/catalogo?q="+encodeURIComponent(model+(model==="Amarok"&&engine?" "+engine:"")))};
- return <section className="wrap finder" id="vehiculo"><div className="finder-title"><span className="finder-icon"><CarFront size={27}/></span><div><span className="eyebrow">COMPRA CON CONFIANZA</span><h2>Encontrá repuestos para tu vehículo</h2><p>Elegí tu camioneta para explorar nuestro catálogo inicial.</p></div></div><form onSubmit={go} className="finder-form"><label>Marca<select value={make} onChange={e=>{setMake(e.target.value);setModel("");setEngine("")}}><option value="">Seleccioná la marca</option><option>Toyota</option><option>Volkswagen</option></select></label><label>Modelo<select value={model} disabled={!make} onChange={e=>{setModel(e.target.value);setEngine("")}}><option value="">Seleccioná el modelo</option>{make==="Toyota"?<option>Hilux</option>:make==="Volkswagen"?<option>Amarok</option>:null}</select></label><label>Motor<select value={engine} disabled={!model} onChange={e=>setEngine(e.target.value)}><option value="">Seleccioná el motor</option>{model==="Amarok"?<><option>2.0</option><option>3.0</option></>:model==="Hilux"?<option>Consultar motor</option>:null}</select></label><button type="submit" disabled={!model}>Ver repuestos <ChevronRight size={18}/></button></form><p className="finder-note"><Info size={15}/> La búsqueda no certifica compatibilidad exacta. Consultanos antes de comprar.</p></section>;
+ return <section className="wrap finder" id="vehiculo"><div className="finder-title"><span className="finder-icon"><CarFront size={24}/></span><div><span className="eyebrow">BUSCÁ POR VEHÍCULO</span><h2>Encontrá los repuestos de tu camioneta</h2><p>Explorá el catálogo. Confirmá la compatibilidad antes de comprar.</p></div></div>
+ <form onSubmit={go} className="finder-form">
+ <label>Marca<select value={make} onChange={e=>{setMake(e.target.value);setModel("");setEngine("")}}><option value="">Seleccionar marca</option><option>Toyota</option><option>Volkswagen</option></select></label>
+ <label>Modelo<select value={model} disabled={!make} onChange={e=>{setModel(e.target.value);setEngine("")}}><option value="">Seleccionar modelo</option>{make==="Toyota"?<option>Hilux</option>:make==="Volkswagen"?<option>Amarok</option>:null}</select></label>
+ <label>Año<select disabled value=""><option value="">Por confirmar</option></select></label>
+ <label>Motorización<select value={engine} disabled={!model} onChange={e=>setEngine(e.target.value)}><option value="">No especificado</option>{model==="Amarok"?<><option>2.0</option><option>3.0</option></>:null}</select></label>
+ <button type="submit" disabled={!model}><Search size={17}/> Buscar</button>
+ </form><p className="finder-note"><Info size={15}/> La selección orienta la búsqueda, pero no certifica compatibilidad por año, motor o código.</p></section>;
 }

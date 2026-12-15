@@ -1,0 +1,3 @@
+import Link from "next/link";
+export const metadata={title:"Mi cuenta | BRIDAN REPUESTOS"};
+export default function Cuenta(){return <section className="wrap interior"><div className="page-head"><span className="eyebrow">BRIDAN REPUESTOS</span><h1>Mi cuenta</h1><p>Estamos preparando el acceso de clientes. Todavía no hay registro ni inicio de sesión habilitado.</p></div><Link className="cta" href="/catalogo">Explorar repuestos</Link></section>}
