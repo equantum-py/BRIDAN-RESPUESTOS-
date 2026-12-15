@@ -685,3 +685,11 @@ body{background:var(--white);color:var(--ink)}
  .postbuy-page .postbuy-mobile-actions{display:flex}
  .postbuy-action-feedback{margin:4px 0}
 }
+
+
+.postbuy-mobile-actions,.postbuy-mobile-feedback{display:none}
+@media(max-width:767px){
+ .postbuy-mobile-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+ .postbuy-mobile-actions button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px;border:1px solid #C7CFD6;background:#fff;color:#14243A;border-radius:4px;font:700 11px Inter,system-ui,sans-serif}
+ .postbuy-mobile-feedback{display:block;font-size:12px;min-height:0;margin:3px 0;color:#14243A}
+}
