@@ -345,3 +345,22 @@ body{background:var(--white);color:var(--ink)}
  .brand-marquee-section{padding-block:16px}
 }
 @media(max-width:360px){.product-buttons button{font-size:10px;padding-inline:4px}.product-buttons button svg{width:13px}.product-buttons a{width:29px}.product-info{padding:7px}}
+
+/* Catálogo ampliado: componentes y estados de consulta. */
+.price-pending{display:block;color:var(--dark);font-size:clamp(15px,1.35vw,20px);font-weight:700;white-space:normal}
+.consult-button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;border-radius:4px;background:var(--red);padding:8px 14px;color:#fff;font-size:13px;font-weight:600;text-align:center}
+.consult-button:hover{background:var(--red-hover);color:#fff}
+.consult-compact{flex:1;min-width:0;font-size:12px}
+.consultation-unavailable{border:1px solid var(--line);background:var(--ice);padding:12px;border-radius:4px;font-size:13px;color:var(--muted)}
+.kit-components{padding:20px 0 28px}
+.kit-components h2{font-size:22px;margin-bottom:16px}
+.kit-components-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kit-component{display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:4px;color:var(--ink);font-size:13px}
+.kit-component-image{height:132px;min-width:0}
+.kit-component-image .product-illustration-label{font-size:9px}
+.kit-component:hover{border-color:var(--red)}
+.kit-components>p{color:var(--muted);font-size:12px;margin-top:12px}
+@media(min-width:1580px){.section>.products-grid:has(>.product-card:nth-child(6)){grid-template-columns:repeat(6,minmax(0,250px))}}
+@media(min-width:1024px) and (max-width:1579px){.section>.products-grid:has(>.product-card:nth-child(5)){grid-template-columns:repeat(5,minmax(0,250px))}}
+@media(max-width:767px){.kit-components-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kit-component-image{height:108px}.consult-compact{font-size:11px;padding:7px 3px}}
+@media(max-width:390px){.consult-compact{font-size:10px}}
