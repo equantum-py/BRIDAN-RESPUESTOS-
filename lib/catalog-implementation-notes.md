@@ -1,0 +1,1 @@
+Internal note: 12 individual filter presentations are pending manufacturer references, price confirmation, verified compatibility and authorized sales. Shared references must be merged before enabling independent purchases. No procurement costs should be included in frontend files.
