@@ -31,7 +31,7 @@ try{
  await page.getByLabel("Envío a domicilio").check();
  await page.getByLabel("Departamento").fill("Central");
  await page.getByLabel("Ciudad").fill("Limpio");
- await page.getByLabel("Dirección",{exact:true}).fill("Dirección de prueba");
+ await page.locator('input[name="address"]').fill("Dirección de prueba");
  await page.screenshot({path:"screenshots/demo-payment-mobile.png",fullPage:true});
  await page.getByRole("button",{name:/Simular pedido/}).click();
  await page.waitForURL("**/checkout/confirmacion?*");
