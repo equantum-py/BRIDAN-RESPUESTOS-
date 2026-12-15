@@ -12,7 +12,7 @@ try{
    const id="DEMO-TEST-"+width+"-"+status.toUpperCase();
    await page.goto(base+"/checkout/confirmacion?id="+encodeURIComponent(id),{waitUntil:"networkidle"});
    await page.evaluate(({id,status})=>{
-    const many=Number(id.match(/TEST-(\\d+)-/)?.[1])>=768;
+    const many=Number(id.match(/TEST-(\d+)-/)?.[1])>=768;
     const lines=many?[{slug:"kit-filtros-hilux",name:"Kit de filtros Toyota Hilux",quantity:2,unitPrice:290000},{slug:"filtro-aceite-sellado",name:"Filtro de aceite Toyota",quantity:1,unitPrice:23000}]:[{slug:"kit-filtros-hilux",name:"Kit de filtros Toyota Hilux",quantity:2,unitPrice:290000}];
     const subtotal=lines.reduce((sum,line)=>sum+line.quantity*line.unitPrice,0);
     const order={id,createdAt:"2026-12-15T11:00:00.000Z",buyer:{name:"Cliente Prueba",phone:"0981000000",email:"prueba@example.com",invoice:false},delivery:status==="pending"?"shipping":"pickup",payment:"card",lines,subtotal,shippingCost:status==="pending"?null:0,total:status==="pending"?null:subtotal,paymentStatus:status,orderStatus:status==="approved"?"confirmed":status,demo:true};
