@@ -9,7 +9,7 @@ export function Header(){
  const {count}=useCart(),router=useRouter();
  const [q,setQ]=useState(""),[open,setOpen]=useState(false);
  const submit=(e:FormEvent)=>{e.preventDefault();router.push("/catalogo?q="+encodeURIComponent(q.trim()));setOpen(false)};
- const links=[["/catalogo","Todos los repuestos"],["/catalogo?categoria=Kits","Kits de mantenimiento"],["/catalogo?categoria=Filtros%20de%20aceite","Filtros de aceite"],["/catalogo?categoria=Filtros%20de%20aire","Filtros de aire"],["/talleres","Para talleres"]];
+ const links=[["/catalogo","Todos los repuestos"],["/catalogo?categoria=Kits","Kits de mantenimiento"],["/catalogo?categoria=Filtros%20de%20aceite","Filtros de aceite"],["/catalogo?categoria=Filtros%20de%20aire","Filtros de aire"],["/catalogo?categoria=Filtros%20de%20combustible","Filtros de combustible"],["/catalogo?categoria=Filtros%20de%20polen","Filtros de polen"],["/talleres","Para talleres"]];
  return <header className="header">
  <div className="tinybar"><div className="wrap tiny-flex"><span>Repuestos y mantenimiento automotriz · Paraguay</span><div className="top-contact"><span>{contactDisplay||"Atención comercial para particulares y talleres"}</span>{whatsappUrl&&<a href={whatsappUrl} rel="noopener noreferrer" target="_blank"><MessageCircle size={14}/> WhatsApp</a>}</div></div></div>
  <div className="wrap masthead"><Link href="/" className="brand" aria-label="BRIDAN Repuestos inicio"><span className="brand-icon">B<span>.</span></span><span><b>BRIDAN</b><small>REPUESTOS</small></span></Link>
