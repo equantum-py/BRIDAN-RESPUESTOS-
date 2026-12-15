@@ -3,7 +3,6 @@ import Image from "next/image";
 import {ArrowRight,Headset,ShieldCheck,Truck,Wrench} from "lucide-react";
 import {products} from "@/lib/products";
 import {ProductCard} from "@/components/product-card";
-import {Finder} from "@/components/finder";
 import {CommercialBanner} from "@/components/commercial-banner";
 import {whatsappUrl} from "@/lib/contact";
 const categories=[
@@ -23,10 +22,9 @@ export default function Home(){
  </div></div>
  <section className="wrap section category-section"><div className="section-heading"><div><span className="eyebrow">REPUESTOS AUTOMOTRICES</span><h2>Comprá por categoría</h2></div><Link href="/catalogo" className="section-link">Ver catálogo <ArrowRight size={17}/></Link></div>
  <div className="category-grid">{categories.filter(c=>products.some(p=>c.href.includes(encodeURIComponent(p.category))||c.href.endsWith(p.category))).map(c=><Link href={c.href} key={c.name} className="category-visual"><span className="category-image"><Image src={c.image} alt={"Ilustración de "+c.name} width={260} height={177}/></span><strong>{c.name}</strong><small>{c.detail}</small><ArrowRight size={17} aria-hidden="true" className="category-arrow"/></Link>)}</div></section>
- <Finder/>
  {kits.length>0&&<section className="wrap section" id="kits"><div className="section-heading"><div><span className="eyebrow">TU PRÓXIMO SERVICE</span><h2>Kits de mantenimiento</h2><p>Encontrá el kit y consultá la aplicación antes de comprar.</p></div><Link href="/catalogo?categoria=Kits" className="section-link">Ver todos <ArrowRight size={17}/></Link></div><div className="products-grid">{kits.map(p=><ProductCard key={p.slug} product={p}/>)}</div></section>}
  <CommercialBanner slot="secondary"/>
- <section className="wrap section brands-section"><div className="section-heading"><div><span className="eyebrow">REFERENCIAS DEL CATÁLOGO</span><h2>Explorá por marca de vehículo</h2><p>La búsqueda no garantiza compatibilidad técnica.</p></div></div><div className="vehicle-brands">
+ <section className="wrap section brands-section" id="vehiculo"><div className="section-heading"><div><span className="eyebrow">REFERENCIAS DEL CATÁLOGO</span><h2>Explorá por marca de vehículo</h2><p>La búsqueda no garantiza compatibilidad técnica.</p></div></div><div className="vehicle-brands">
   <Link href="/catalogo?q=Toyota" aria-label="Explorar referencias Toyota" className="brand-tile"><span aria-hidden="true" className="vehicle-emblem">T</span><strong>TOYOTA</strong><small>Ver repuestos <ArrowRight size={14}/></small></Link>
   <Link href="/catalogo?q=Volkswagen" aria-label="Explorar referencias Volkswagen" className="brand-tile"><span aria-hidden="true" className="vehicle-emblem">V</span><strong>VOLKSWAGEN</strong><small>Ver repuestos <ArrowRight size={14}/></small></Link>
  </div></section>
