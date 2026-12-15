@@ -21,6 +21,29 @@ try{
   assert(result.scroll<=result.viewport+2,"Desbordamiento de página "+width+" "+JSON.stringify(result));
   assert(result.hero>0&&result.secondary,"Banners sin cargar a "+width);
   assert(result.categories===5,"Categorías incompletas a "+width);
+  const rows=await page.evaluate(()=>{
+   const containers=[...document.querySelectorAll(".commercial-carousel-track")];
+   return containers.map(el=>{
+    const cards=[...(el.querySelector(".category-grid,.products-grid")?.children||[])];
+    return {count:cards.length,topPositions:[...new Set(cards.map(c=>Math.round(c.getBoundingClientRect().top)))],scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,scrollHeight:el.scrollHeight};
+   });
+  });
+  assert(rows.length===3,"No existen los tres carruseles ("+width+")");
+  assert(rows.every(row=>row.topPositions.length===1),"Hay tarjetas en varias filas "+width+": "+JSON.stringify(rows));
+  assert(rows[0].count===5&&rows[1].count===3&&rows[2].count===12,"Cantidad de tarjetas inesperada "+width);
+  if(width<=430){
+    const box=await page.locator(".commercial-carousel-filters .commercial-carousel-track").evaluate(el=>({viewport:el.clientWidth,card:el.querySelector(".product-card")?.getBoundingClientRect().width||0}));
+    assert(Math.abs(box.card*2+8-box.viewport)<=3,"Mobile no presenta dos tarjetas "+width+": "+JSON.stringify(box));
+  }
+  if(width>=1024){
+    const next=page.getByRole("button",{name:"Siguiente en Filtros destacados"});
+    const prev=page.getByRole("button",{name:"Anterior en Filtros destacados"});
+    assert(await prev.isDisabled(),"Flecha anterior debería iniciar deshabilitada");
+    await next.click();
+    await page.waitForTimeout(750);
+    const offset=await page.locator(".commercial-carousel-filters .commercial-carousel-track").evaluate(el=>el.scrollLeft);
+    assert(offset>0,"Flecha siguiente no desplazó carrusel "+width);
+  }
   const metrics=await page.evaluate(()=>{
    const margin=innerWidth>=1580?32:innerWidth>=1024?24:innerWidth>=768?20:12;
    const element=document.querySelector(".category-section");
