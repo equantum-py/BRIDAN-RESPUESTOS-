@@ -25,7 +25,7 @@ try{
    const margin=innerWidth>=1580?32:innerWidth>=1024?24:innerWidth>=768?20:12;
    const element=document.querySelector(".category-section");
    const main=document.querySelector(".banner-hero");
-   const expected=element?.getBoundingClientRect().left||0;
+   const expected=(element?.getBoundingClientRect().left||0)+parseFloat(getComputedStyle(element).paddingLeft||"0");
    const brands=document.querySelector(".brand-marquee-viewport");
    return {expected,margin,brandPresent:!!brands,heroFullWidth:Math.abs((main?.getBoundingClientRect().width||0)-innerWidth)<=2};
   });
