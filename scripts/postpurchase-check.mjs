@@ -35,7 +35,7 @@ try{
     assert(await page.locator(".postbuy-stage-list li").count()===0,"Failed payment should not show progress");
    }
    await page.getByRole("button",{name:"Copiar número de pedido"}).click();
-   await page.getByText("Número de pedido copiado").waitFor({state:"visible",timeout:5000});
+   await page.locator(width<768?".postbuy-mobile-feedback":".postbuy-products .postbuy-action-feedback").getByText("Número de pedido copiado").waitFor({state:"visible",timeout:5000});
    const copied=await page.evaluate(()=>navigator.clipboard.readText());
    assert(copied===label,"Clipboard content mismatch");
    const downloadEvent=page.waitForEvent("download");
