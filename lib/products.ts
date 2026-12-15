@@ -1,4 +1,4 @@
-export type Product = {slug:string; name:string;vehicle:string;category:"Kits"|"Filtros de aceite"|"Filtros de aire";price:number;description:string;included?:string[]};
+export type Product = {slug:string; name:string;vehicle:string;category:"Kits"|"Filtros de aceite"|"Filtros de aire";price:number;description:string;included?:string[];image?:string;reference?:string};
 const kit=["Filtro de aire","Filtro de polen","Filtro de combustible","Filtro de aceite"];
 // Importes públicos de venta: NO incluir costos internos ni compatibilidades no verificadas.
 export const products:Product[]=[
