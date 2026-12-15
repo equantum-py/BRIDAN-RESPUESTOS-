@@ -10,7 +10,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
   await page.goto(base,{waitUntil:"networkidle"});
   assert(await page.locator(".finder").count()===0,"El selector eliminado reapareció en Home ("+width+")");
-  assert(await page.locator(".products-grid .product-card").count()===6,"La Home no muestra seis productos ("+width+")");
+  assert(await page.locator(".products-grid .product-card").count()===15,"La Home no muestra quince productos ("+width+")");
   const result=await page.evaluate(()=>({
    scroll:document.documentElement.scrollWidth,
    viewport:document.documentElement.clientWidth,
@@ -20,7 +20,7 @@ try{
   }));
   assert(result.scroll<=result.viewport+2,"Desbordamiento de página "+width+" "+JSON.stringify(result));
   assert(result.hero>0&&result.secondary,"Banners sin cargar a "+width);
-  assert(result.categories===3,"Categorías incompletas a "+width);
+  assert(result.categories===5,"Categorías incompletas a "+width);
   const metrics=await page.evaluate(()=>{
    const margin=innerWidth>=1580?32:innerWidth>=1024?24:innerWidth>=768?20:12;
    const element=document.querySelector(".category-section");
@@ -51,13 +51,22 @@ try{
  assert(await page.getByRole("heading",{name:"Kit de filtros Toyota Hilux"}).count()===1,"Ficha sin cargar");
  await page.screenshot({path:"screenshots/ficha-390.png",fullPage:true});
  await page.goto(base+"/catalogo?q=Amarok",{waitUntil:"networkidle"});
- assert(await page.locator(".product-card").count()===2,"Búsqueda Amarok incorrecta");
+ assert(await page.locator(".product-card").count()===10,"Búsqueda Amarok incorrecta");
  await page.screenshot({path:"screenshots/catalogo-390.png",fullPage:true});
  await page.goto(base,{waitUntil:"networkidle"});
  await page.getByRole("search").getByRole("textbox",{name:"Buscar repuestos"}).fill("Hilux");
  await page.getByRole("search").getByRole("button",{name:"Buscar"}).click();
  await page.waitForURL("**/catalogo?q=Hilux");
- assert(await page.locator(".product-card").count()===1,"Búsqueda header incorrecta");
- console.log("OK catálogo, carrito, búsqueda, ficha y ausencia del selector");
+ assert(await page.locator(".product-card").count()===5,"Búsqueda header incorrecta");
+ await page.goto(base+"/producto/kit-filtros-amarok-3",{waitUntil:"networkidle"});
+ assert(await page.locator(".kit-component").count()===4,"Kit sin cuatro componentes");
+ await page.goto(base+"/producto/filtro-polen-amarok-3",{waitUntil:"networkidle"});
+ assert(await page.getByText("Consultar precio").count()>0,"No se muestra precio pendiente");
+ assert(await page.getByRole("button",{name:/Agregar al carrito/}).count()===0,"Filtro sin precio permite agregar");
+ await page.goto(base+"/catalogo?categoria=Filtros%20de%20polen",{waitUntil:"networkidle"});
+ assert(await page.locator(".product-card").count()===3,"Categoría polen incompleta");
+ await page.goto(base+"/catalogo?categoria=Filtros%20de%20combustible",{waitUntil:"networkidle"});
+ assert(await page.locator(".product-card").count()===3,"Categoría combustible incompleta");
+ console.log("OK catálogo de 18 presentaciones, kits, consultas y carrito");
  await page.close();
 }finally{await browser.close()}
