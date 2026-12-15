@@ -9,11 +9,13 @@ import {whatsappUrl} from "@/lib/contact";
 const categories=[
  {name:"Kits de mantenimiento",href:"/catalogo?categoria=Kits",image:"/products/kit-hilux.svg"},
  {name:"Filtros de aceite",href:"/catalogo?categoria=Filtros%20de%20aceite",image:"/products/filtro-aceite-sellado.svg"},
- {name:"Filtros de aire",href:"/catalogo?categoria=Filtros%20de%20aire",image:"/products/filtro-aire-toyota.svg"}
+ {name:"Filtros de aire",href:"/catalogo?categoria=Filtros%20de%20aire",image:"/products/filtro-aire-toyota.svg"},
+ {name:"Filtros de combustible",href:"/catalogo?categoria=Filtros%20de%20combustible",image:"/products/filtro-combustible-ilustrativo.svg"},
+ {name:"Filtros de polen",href:"/catalogo?categoria=Filtros%20de%20polen",image:"/products/filtro-polen-ilustrativo.svg"}
 ];
 export default function Home(){
  const kits=products.filter(p=>p.category==="Kits");
- const filters=products.filter(p=>p.category!=="Kits");
+ const filters=products.filter(p=>p.category!=="Kits").slice(0,12);
  return <>
  <CommercialBanner slot="hero"/>
  <div className="benefits"><div className="wrap benefit-list">
