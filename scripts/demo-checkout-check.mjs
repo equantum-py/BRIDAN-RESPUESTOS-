@@ -35,7 +35,7 @@ try{
  await page.screenshot({path:"screenshots/demo-payment-mobile.png",fullPage:true});
  await page.getByRole("button",{name:/Simular pedido/}).click();
  await page.waitForURL("**/checkout/confirmacion?*");
- assert(await page.getByText("¡Gracias por tu compra!").isVisible(),"Approval missing");
+ assert(await page.getByRole("heading",{name:"¡Todo listo para tu próximo service!"}).isVisible(),"Approval missing");
  await page.screenshot({path:"screenshots/demo-confirm-mobile.png",fullPage:true});
  await page.goto(base);await page.locator(".product-card .product-buttons button").first().click();
  await page.getByRole("link",{name:"Finalizar compra"}).click();
@@ -46,7 +46,7 @@ try{
  await page.getByLabel("Resultado de simulación").selectOption("rejected");
  await page.getByRole("button",{name:/Simular pago/}).click();
  await page.waitForURL("**/checkout/confirmacion?*");
- assert(await page.getByText("Pago de prueba rechazado").isVisible(),"Rejection missing");
+ assert(await page.getByRole("heading",{name:"No pudimos completar tu pago"}).isVisible(),"Rejection missing");
  await page.getByRole("link",{name:/Reintentar pago/}).click();
  assert(await page.getByLabel("Nombre y apellido").inputValue()==="Cliente Prueba","Retry lost input");
  await page.goto(base+"/producto/filtro-polen-amarok-3");
