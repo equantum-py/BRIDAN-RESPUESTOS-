@@ -27,7 +27,7 @@ export function VehicleBrandCarousel(){
     const elapsed=last?Math.min(now-last,64):16;
     const halfway=el.scrollWidth/2;
     if(halfway>0){
-     el.scrollLeft+=elapsed*0.026;
+     el.scrollLeft+=elapsed*0.024;
      if(el.scrollLeft>=halfway)el.scrollLeft-=halfway;
     }
    }

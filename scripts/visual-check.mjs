@@ -1,7 +1,7 @@
 import {chromium} from "playwright";
 import {mkdir} from "node:fs/promises";
 const base="http://127.0.0.1:3000";
-const widths=[360,390,430,768,1024,1280,1440,1920];
+const widths=[320,360,390,430,768,1024,1280,1440,1920];
 const browser=await chromium.launch({headless:true});
 const assert=(value,message)=>{if(!value)throw new Error(message)};
 await mkdir("screenshots",{recursive:true});
@@ -21,6 +21,17 @@ try{
   assert(result.scroll<=result.viewport+2,"Desbordamiento de página "+width+" "+JSON.stringify(result));
   assert(result.hero>0&&result.secondary,"Banners sin cargar a "+width);
   assert(result.categories===3,"Categorías incompletas a "+width);
+  const metrics=await page.evaluate(()=>{
+   const margin=innerWidth>=1580?32:innerWidth>=1024?24:innerWidth>=768?20:12;
+   const element=document.querySelector(".category-section");
+   const main=document.querySelector(".banner-hero");
+   const expected=element?.getBoundingClientRect().left||0;
+   const brands=document.querySelector(".brand-marquee-viewport");
+   return {expected,margin,brandPresent:!!brands,heroFullWidth:Math.abs((main?.getBoundingClientRect().width||0)-innerWidth)<=2};
+  });
+  assert(Math.abs(metrics.expected-metrics.margin)<=2,"Margen incorrecto en "+width+": "+JSON.stringify(metrics));
+  assert(metrics.brandPresent&&metrics.heroFullWidth,"Falta carrusel o banner full width a "+width);
+  assert(await page.locator(".brand-marquee-viewport .brand-logo-item").count()===40,"Carrusel de marcas incompleto");
   if(width<=430){
    const menu=page.getByRole("button",{name:"Abrir menú"});await menu.click();
    assert(await page.getByRole("navigation",{name:"Categorías"}).isVisible(),"Menú mobile no funciona");
