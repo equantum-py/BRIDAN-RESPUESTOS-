@@ -197,3 +197,12 @@ body{background:var(--white);color:var(--ink)}
 /* Accesos de cuenta, vehículo y contacto disponibles también en navegación móvil. */
 .nav .nav-mobile-only{display:none}
 @media(max-width:780px){.nav .nav-mobile-only{display:flex;align-items:center;gap:9px;color:#fff}}
+
+/* Mobile: swipeable commercial rows, without page-level horizontal overflow. */
+@media(max-width:780px){
+.category-section .category-grid,.banner-secondary .banner-secondary-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-template-rows:1fr;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#aab3bf transparent;min-width:0;max-width:100%;padding-bottom:8px;}
+.category-section .category-grid{grid-auto-columns:clamp(136px,42%,210px);gap:10px;}
+.category-section .category-grid>.category-visual,.banner-secondary-grid>.banner-link{scroll-snap-align:start;min-width:0;}
+.banner-secondary .banner-secondary-grid{grid-auto-columns:88%;gap:10px;align-items:start;scroll-padding-inline-start:15px;}
+.banner-secondary-grid .banner-link img{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;}
+}
