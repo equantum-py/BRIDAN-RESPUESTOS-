@@ -7,7 +7,8 @@ await mkdir("screenshots",{recursive:true});
 try{
  for(const width of [390,1440]){
   for(const status of ["approved","pending","rejected","error"]){
-   const page=await browser.newPage({viewport:{width,height:900},permissions:["clipboard-read","clipboard-write"],acceptDownloads:true});
+   const context=await browser.newContext({viewport:{width,height:900},acceptDownloads:true,permissions:["clipboard-read","clipboard-write"]});
+   const page=await context.newPage();
    const id="DEMO-TEST-"+width+"-"+status.toUpperCase();
    await page.goto(base+"/checkout/confirmacion?id="+encodeURIComponent(id),{waitUntil:"networkidle"});
    await page.evaluate(({id,status})=>{
@@ -29,7 +30,7 @@ try{
     assert(await page.locator(".postbuy-stage-list li").count()===0,"Failed payment should not show progress");
    }
    await page.getByRole("button",{name:"Copiar número de pedido"}).click();
-   assert(await page.getByText("Número de pedido copiado").isVisible(),"Copy status missing");
+   await page.getByText("Número de pedido copiado").waitFor({state:"visible",timeout:5000});
    const copied=await page.evaluate(()=>navigator.clipboard.readText());
    assert(copied===label,"Clipboard content mismatch");
    const downloadEvent=page.waitForEvent("download");
@@ -44,7 +45,7 @@ try{
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
    assert(overflow<=2,"Global horizontal overflow "+width+": "+overflow);
    await page.screenshot({path:"screenshots/postcompra-"+status+"-"+width+".png",fullPage:true});
-   await page.close();
+   await context.close();
    console.log("Postpurchase OK "+status+" "+width);
   }
  }
