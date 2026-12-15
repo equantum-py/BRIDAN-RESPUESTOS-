@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <div className="wrap interior empty"><h1>Página no encontrada</h1><p>Volvé al catálogo para encontrar repuestos disponibles.</p><Link className="cta" href="/catalogo">Ver catálogo</Link></div>}
