@@ -19,9 +19,10 @@ export function CommercialCarousel({children,label,kind,controls=false}:Props){
  },[update,children]);
  const move=(direction:-1|1)=>{
   const el=track.current;if(!el)return;
-  const first=el.firstElementChild as HTMLElement|null;
-  const gap=parseFloat(getComputedStyle(el).columnGap)||0;
-  const step=(first?.getBoundingClientRect().width||el.clientWidth)+gap;
+  const first=el.querySelector<HTMLElement>(".product-card,.category-visual");
+  const gap=parseFloat(getComputedStyle(el.firstElementChild||el).columnGap)||0;
+  const itemWidth=(first?.getBoundingClientRect().width||el.clientWidth)+gap;
+  const step=itemWidth*Math.max(1,Math.round((el.clientWidth+gap)/itemWidth));
   el.scrollBy({left:direction*step,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
  };
  return <div className={"commercial-carousel commercial-carousel-"+kind}>

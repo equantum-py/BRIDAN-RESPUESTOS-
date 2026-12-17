@@ -1,7 +1,7 @@
 import {chromium} from "playwright";
 import {mkdir} from "node:fs/promises";
 const base="http://127.0.0.1:3000", widths=[320,360,390,430,768,1024,1440,1920];
-const browser=await chromium.launch({headless:true});const assert=(value,msg)=>{if(!value)throw Error(msg)};
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});const assert=(value,msg)=>{if(!value)throw Error(msg)};
 await mkdir("screenshots",{recursive:true});
 try{
  for(const width of widths){
@@ -17,7 +17,9 @@ try{
  }
  const page=await browser.newPage({viewport:{width:390,height:844}});
  await page.goto(base,{waitUntil:"networkidle"});
- await page.locator(".product-card .product-buttons button").first().click();
+ await page.locator(".need-kits a").click();
+ await page.waitForURL("**/catalogo?categoria=Kits");
+ await page.locator('.product-card:has(a.product-name[href="/producto/kit-filtros-hilux"]) .product-buttons button').click();
  assert(await page.getByRole("dialog",{name:"Mi carrito"}).isVisible(),"Drawer did not open");
  await page.screenshot({path:"screenshots/demo-drawer-mobile.png"});
  await page.getByRole("button",{name:/Sumar Kit de filtros Toyota Hilux/}).click();
@@ -37,7 +39,9 @@ try{
  await page.waitForURL("**/checkout/confirmacion?*");
  await page.getByRole("heading",{name:"¡Todo listo para tu próximo service!"}).waitFor({state:"visible",timeout:15000});
  await page.screenshot({path:"screenshots/demo-confirm-mobile.png",fullPage:true});
- await page.goto(base);await page.locator(".product-card .product-buttons button").first().click();
+ await page.goto(base);await page.locator(".need-kits a").click();
+ await page.waitForURL("**/catalogo?categoria=Kits");
+ await page.locator('.product-card:has(a.product-name[href="/producto/kit-filtros-hilux"]) .product-buttons button').click();
  await page.getByRole("link",{name:"Finalizar compra"}).click();
  await page.getByLabel("Retiro del pedido").check();
  await page.getByLabel("Nombre y apellido").fill("Cliente Prueba");
@@ -53,7 +57,9 @@ try{
  assert(await page.getByRole("button",{name:/Agregar al carrito/}).count()===0,"Unpriced item purchasable");
  await page.close();
  const desktop=await browser.newPage({viewport:{width:1440,height:900}});
- await desktop.goto(base);await desktop.locator(".product-card .product-buttons button").first().click();
+ await desktop.goto(base);await desktop.locator(".need-kits a").click();
+ await desktop.waitForURL("**/catalogo?categoria=Kits");
+ await desktop.locator('.product-card:has(a.product-name[href="/producto/kit-filtros-hilux"]) .product-buttons button').click();
  await desktop.screenshot({path:"screenshots/demo-drawer-desktop.png"});
  await desktop.getByRole("link",{name:"Finalizar compra"}).click();
  await desktop.screenshot({path:"screenshots/demo-checkout-desktop.png",fullPage:true});

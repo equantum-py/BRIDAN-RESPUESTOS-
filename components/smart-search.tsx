@@ -12,7 +12,7 @@ const catalogUrl=(q:string,category?:string)=>"/catalogo?"+new URLSearchParams({
 function readRecent():string[]{
  try{const value:unknown=JSON.parse(localStorage.getItem(recentKey)||"[]");return Array.isArray(value)?value.filter((v):v is string=>typeof v==="string"&&v.length>0&&v.length<=SEARCH_QUERY_LIMIT).slice(0,5):[]}catch{return []}
 }
-export function SmartSearch(){
+export function SmartSearch({hero=false}:{hero?:boolean}){
  const router=useRouter(),pathname=usePathname();
  const [q,setQ]=useState(""),[open,setOpen]=useState(false),[recent,setRecent]=useState<string[]>([]);
  const [result,setResult]=useState<SearchResult|null>(null),[error,setError]=useState(false),[retry,setRetry]=useState(0);
@@ -74,11 +74,11 @@ export function SmartSearch(){
  const pending=!error&&!current;
  function submit(e:FormEvent){e.preventDefault();remember(query);close();router.push(query?catalogUrl(query):"/catalogo")}
  function choose(value:string){if(value===q){input.current?.focus();return}setQ(value);setResult(null);setError(false);input.current?.focus()}
- return <div ref={root} className={"smart-search"+(open?" smart-search-open":"")}>
+ return <div className={hero?"home-search-shell":"header-search-shell"}><div ref={root} className={"smart-search"+(hero?" home-smart-search":"")+(open?" smart-search-open":"")}>
   <form className="searchbar smart-search-form" role="search" onSubmit={submit}>
-   <input ref={input} aria-label="Buscar repuestos" aria-expanded={open} aria-controls={open?"smart-search-panel":undefined} placeholder="Buscá repuestos, filtros o kits de mantenimiento" autoComplete="off" enterKeyHint="search" maxLength={SEARCH_QUERY_LIMIT} value={q} onFocus={activate} onClick={activate} onChange={e=>{setQ(e.target.value);setResult(null);setError(false);setOpen(true)}}/>
+   {hero&&<Search className="home-search-icon" size={21} aria-hidden="true"/>}<input ref={input} aria-label="Buscar repuestos" aria-expanded={open} aria-controls={open?"smart-search-panel":undefined} placeholder={hero?"Buscá por vehículo, repuesto o código…":"Buscá repuestos, filtros o kits de mantenimiento"} autoComplete="off" enterKeyHint="search" maxLength={SEARCH_QUERY_LIMIT} value={q} onFocus={activate} onClick={activate} onChange={e=>{setQ(e.target.value);setResult(null);setError(false);setOpen(true)}}/>
    {open&&q&&<button className="smart-search-clear" type="button" aria-label="Limpiar búsqueda" onClick={()=>choose("")}><X size={18}/></button>}
-   <button aria-label="Buscar" type="submit"><Search size={21}/></button>
+   <button aria-label="Buscar" type="submit"><Search size={21}/>{hero&&<span>Buscar</span>}</button>
    {open&&<button className="smart-search-mobile-close" type="button" aria-label="Cerrar búsqueda" onClick={()=>close()}><X size={23}/></button>}
   </form>
   {open&&<section id="smart-search-panel" aria-label="Resultados de búsqueda" className={"smart-search-panel"+(!query?" smart-search-idle":"")}>
@@ -98,5 +98,5 @@ export function SmartSearch(){
     </>}
    </div>
   </section>}
- </div>
+ </div>{hero&&<div className="home-quick-search"><span>Búsquedas frecuentes:</span>{["Filtro de aceite","Filtro de aire","Hilux","Amarok","JFO0210/1"].map(value=><button key={value} type="button" onClick={()=>{choose(value);activate()}}>{value}</button>)}</div>}</div>
 }

@@ -1,44 +1,55 @@
 import Link from "next/link";
-import Image from "next/image";
-import {ArrowRight,Headset,ShieldCheck,Truck,Wrench,Settings,SlidersHorizontal} from "lucide-react";
-import {categories,type Category,type Product} from "@/lib/products";
+import {ArrowRight,Headset,ShieldCheck,Truck,Wrench,Droplet,Fuel,SlidersHorizontal,Wind} from "lucide-react";
+import {type Category} from "@/lib/products";
 import {allCatalogProducts} from "@/lib/filter-catalog";
 import {ProductCard} from "@/components/product-card";
 import {CommercialCarousel} from "@/components/commercial-carousel";
-import {CommercialBanner} from "@/components/commercial-banner";
+import {SmartSearch} from "@/components/smart-search";
 import {VehicleBrandCarousel} from "@/components/vehicle-brand-carousel";
-import {whatsappUrl} from "@/lib/contact";
 export const dynamic="force-dynamic";
-const categoryImages:Partial<Record<Category,string>>={"Kits":"/products/kit-hilux.svg","Filtros de aceite":"/products/filtro-aceite-sellado.svg","Filtros de aire":"/products/filtro-aire-toyota.svg","Filtros de combustible":"/products/filtro-combustible-ilustrativo.svg","Filtros de polen":"/products/filtro-polen-ilustrativo.svg"};
-const categoryOrder:Category[]=["Kits","Filtros de aceite","Filtros de aire","Filtros de combustible","Filtros de polen","Filtros de caja","Filtros hidráulicos","Otros repuestos"];
-const label=(c:Category)=>c==="Kits"?"Kits de mantenimiento":c==="Filtros de polen"?"Filtros de habitáculo":c;
 const categoryHref=(c:Category)=>"/catalogo?categoria="+encodeURIComponent(c);
-function Shelf({title,items,href,kind="filters",id}:{title:string;items:Product[];href:string;kind?:"kits"|"filters";id?:string}){
- if(!items.length)return null;
- return <section className="wrap section commercial-shelf" id={id}><div className="section-heading"><h2>{title}</h2><Link href={href} className="section-link">Ver todos <ArrowRight size={16}/></Link></div><CommercialCarousel kind={kind} label={title} controls><div className="products-grid">{items.map(p=><ProductCard key={p.slug} product={p}/>)}</div></CommercialCarousel></section>
-}
+const needs=[
+ {category:"Filtros de aceite",title:"Cambiar aceite y filtros",mobile:"Aceite y filtros",art:"oil",Icon:Droplet},
+ {category:"Filtros de aire",title:"Filtros de aire",mobile:"Aire",art:"air",Icon:Wind},
+ {category:"Filtros de combustible",title:"Filtros de combustible",mobile:"Combustible",art:"fuel",Icon:Fuel},
+ {category:"Filtros de polen",title:"Filtros de habitáculo (polen)",mobile:"Habitáculo",art:"cabin",Icon:SlidersHorizontal},
+] as const;
 export default async function Home(){
  const all=await allCatalogProducts();
- // Imported references arrive in historical order. Never expose units or ranks.
  const best=all.filter(p=>p.sku&&p.slug.startsWith("ref-")).slice(0,20);
- const featured=new Set(best.map(p=>p.slug));
- const section=(c:Category)=>all.filter(p=>p.category===c&&!featured.has(p.slug)).slice(0,15);
- return <div className="commercial-home">
- <CommercialBanner slot="hero"/>
+ return <div className="commercial-home need-home">
+ <section className="need-hero" aria-labelledby="home-title">
+  <div className="need-hero-art" aria-hidden="true"/>
+  <div className="wrap need-hero-inner">
+   <div className="need-hero-copy">
+    <h1 id="home-title">Repuestos y filtros para <em>tu vehículo</em></h1>
+    <p>Encontrá el repuesto correcto, rápido y sin complicaciones.</p>
+    <SmartSearch hero/>
+   </div>
+  </div>
+ </section>
  <div className="benefits"><div className="wrap benefit-list">
   <div><Truck aria-hidden="true"/><span><b>Atención en Paraguay</b><small>Entrega a confirmar</small></span></div>
-  <div><ShieldCheck aria-hidden="true"/><span><b>Repuestos de mantenimiento</b><small>Consultá disponibilidad</small></span></div>
+  <div><ShieldCheck aria-hidden="true"/><span><b>Repuestos</b><small>Para mantenimiento</small></span></div>
   <div><Headset aria-hidden="true"/><span><b>Asesoramiento</b><small>Te ayudamos a elegir</small></span></div>
-  <div><Wrench aria-hidden="true"/><span><b>Para talleres</b><small>Soluciones de mantenimiento</small></span></div>
+  <div><Wrench aria-hidden="true"/><span><b>Para talleres</b><small>Atención comercial</small></span></div>
  </div></div>
- <section className="wrap section category-section" id="categorias"><div className="section-heading"><h2>Comprá por categoría</h2><Link href="/catalogo" className="section-link">Ver todas <ArrowRight size={16}/></Link></div>
- <CommercialCarousel kind="categories" label="Categorías de repuestos"><div className="category-grid">{categoryOrder.filter(c=>categories.includes(c)&&all.some(p=>p.category===c)).map(c=><Link href={categoryHref(c)} key={c} className="category-visual"><span className="category-image">{categoryImages[c]?<Image src={categoryImages[c]!} alt={"Ilustración de "+label(c)} width={260} height={177}/>:c==="Otros repuestos"?<Settings aria-hidden="true" size={45}/>:<SlidersHorizontal aria-hidden="true" size={44}/>}</span><strong>{label(c)}</strong></Link>)}</div></CommercialCarousel></section>
- <Shelf id="mas-vendidos" title="Los más vendidos" items={best} href="/catalogo?orden=vendidos"/>
- <Shelf id="kits" title="Kits de mantenimiento" kind="kits" items={section("Kits")} href={categoryHref("Kits")}/>
- <CommercialBanner slot="secondary"/>
- <VehicleBrandCarousel/>
- {(["Filtros de aire","Filtros de aceite","Filtros de combustible","Filtros de polen"] as Category[]).map(c=><Shelf key={c} title={label(c)} items={section(c)} href={categoryHref(c)}/>)}
- <section className="wrap section workshop-section"><div className="workshop-card"><div className="workshop-icon"><Wrench size={27}/></div><div><h2>Soluciones para talleres mecánicos</h2></div><Link href="/talleres" className="workshop-action">Ver soluciones <ArrowRight size={18}/></Link></div></section>
- <section className="wrap assistance"><Headset size={28}/><div><h2>¿Necesitás ayuda para identificar un repuesto?</h2><p>Confirmá año, motorización y código de referencia antes de comprar.</p></div>{whatsappUrl&&<a className="cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <ArrowRight size={18}/></a>}</section>
+ <div className="wrap need-content">
+  <section id="categorias" className="need-categories">
+   <div className="section-heading"><h2>¿Qué necesitás hoy?</h2><Link className="section-link" href="/catalogo">Ver todos <ArrowRight size={16}/></Link></div>
+   <div className="need-grid">{needs.filter(n=>all.some(p=>p.category===n.category)).map(({category,title,mobile,art,Icon})=><Link key={category} className={"need-tile need-"+art} href={categoryHref(category)} aria-label={title}>
+    <span className="need-tile-art" aria-hidden="true"/><Icon size={26} aria-hidden="true"/>
+    <strong className="need-label-desktop">{title}</strong><strong className="need-label-mobile">{mobile}</strong><span className="need-arrow"><ArrowRight size={17}/></span>
+   </Link>)}</div>
+  </section>
+  <section className="need-solutions" aria-label="Soluciones de mantenimiento">
+   <article className="need-promo need-kits" id="kits"><div className="need-promo-art" aria-hidden="true"/><div className="need-promo-copy"><h2>Kits de mantenimiento</h2><p>Todo lo que tu vehículo necesita en un solo kit.</p><Link className="cta" href={categoryHref("Kits")}>Ver kits disponibles <ArrowRight size={15}/></Link></div></article>
+   <article className="need-promo need-workshop"><div className="need-promo-art" aria-hidden="true"/><div className="need-promo-copy"><h2>¿Tenés un taller mecánico?</h2><p>Cotizaciones y asesoramiento técnico.</p><Link className="cta" href="/talleres">Solicitar atención comercial <ArrowRight size={15}/></Link></div></article>
+  </section>
+  <div className="need-bottom">
+   {best.length>0&&<section className="commercial-shelf need-popular" id="mas-vendidos"><div className="section-heading"><h2>Los más vendidos</h2><Link href="/catalogo?orden=vendidos" className="section-link">Ver todos <ArrowRight size={16}/></Link></div><CommercialCarousel kind="filters" label="Los más vendidos" controls><div className="products-grid">{best.map(p=><ProductCard key={p.slug} product={p}/>)}</div></CommercialCarousel></section>}
+   <VehicleBrandCarousel compact/>
+  </div>
+ </div>
  </div>;
 }

@@ -3,8 +3,8 @@ import {readFile,mkdir} from "node:fs/promises";
 import assert from "node:assert/strict";
 const base="http://127.0.0.1:3000";
 const seed=JSON.parse(await readFile(new URL("../data/filter-catalog.json",import.meta.url),"utf8"));
-const browser=await chromium.launch({headless:true});
-const widths=[360,390,430,768,1024,1440];
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+const widths=[360,390,430,768,1024,1280,1440,1920];
 await mkdir("screenshots",{recursive:true});
 try{
  for(const width of widths){
@@ -13,16 +13,20 @@ try{
   const overflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+width+" "+page.url());
   await page.goto(base,{waitUntil:"networkidle"});
   assert.equal(await page.locator(".finder").count(),0);
-  assert.equal(await page.locator(".category-grid a").count(),8);
+  assert.equal(await page.locator(".need-grid a").count(),4);
   assert.equal(await page.locator("#mas-vendidos .product-card").count(),20);
   const slugs=await page.locator("#mas-vendidos .product-name").evaluateAll(links=>links.map(a=>a.getAttribute("href")));
   assert.deepEqual(slugs,seed.slice(0,20).map(p=>"/producto/"+p.slug));
   const cards=await page.locator(".commercial-shelf .product-card a.product-name").evaluateAll(links=>links.map(a=>a.getAttribute("href")));
   assert.equal(new Set(cards).size,cards.length,"Duplicate home references");
-  assert.equal(await page.locator(".brand-logo-item").count(),40);
-  assert(await page.locator(".banner-hero img").evaluate(img=>img.naturalWidth>0));
+  assert.equal(await page.locator(".need-brand-grid a").count(),6);
+  assert(await page.locator(".need-brand-grid img").evaluateAll(images=>images.every(img=>img.complete&&img.naturalWidth>0)),"Missing local brand logos");
+  assert.equal(await page.locator(".need-hero .smart-search input").count(),1);
+  assert.equal(await page.locator(".commercial-shelf").count(),1);
+  assert.equal(await page.locator(".need-solutions a").count(),2);
+  assert((await page.request.get(base+"/home/pickup.webp")).ok());
   const box=await page.locator("#mas-vendidos .commercial-carousel-track").evaluate(el=>{const card=el.querySelector(".product-card");return{viewport:el.clientWidth,card:card.getBoundingClientRect().width,gap:parseFloat(getComputedStyle(el.querySelector(".products-grid")).gap)}});
-  const visible=width<768?2:width<1024?3:5;
+  const visible=width<=780?2:width<1024?3:width<1280?4:5;
   assert(Math.abs(box.card*visible+box.gap*(visible-1)-box.viewport)<5,"Incorrect product count "+width+" "+JSON.stringify(box));
   await overflow();await page.screenshot({path:"screenshots/redesign-home-"+width+".png",fullPage:width===390||width===1440});
   await page.getByRole("button",{name:"Siguiente en Los más vendidos"}).click();await page.waitForTimeout(450);
@@ -30,6 +34,11 @@ try{
   await page.getByRole("button",{name:"Anterior en Los más vendidos"}).click();
   await page.waitForTimeout(400);
   if(width<768){await page.getByRole("navigation",{name:"Navegación inferior"}).getByRole("button",{name:"Buscar"}).click();assert(await page.locator("#smart-search-panel").isVisible());await page.getByRole("button",{name:"Cerrar búsqueda",exact:true}).filter({visible:true}).click()}
+  if(width===390||width===1440){
+   await page.locator(".need-grid a").first().click();
+   await page.waitForURL(/catalogo\?categoria=Filtros%20de%20aceite/);
+   assert(await page.getByRole("heading",{name:"Filtros de aceite",exact:true}).isVisible());
+  }
   await page.goto(base+"/catalogo",{waitUntil:"networkidle"});
   assert.equal(await page.locator(".commercial-catalog .product-card").count(),24);
   assert.match(await page.locator(".result-count").innerText(),/891 producto/);await overflow();
