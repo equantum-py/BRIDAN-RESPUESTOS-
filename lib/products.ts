@@ -1,5 +1,5 @@
 /** Catálogo público: los costos son exclusivamente administrativos y nunca se incluyen aquí. */
-export type Category="Kits"|"Filtros de aire"|"Filtros de aceite"|"Filtros de combustible"|"Filtros de polen";
+export type Category="Kits"|"Filtros de aire"|"Filtros de aceite"|"Filtros de combustible"|"Filtros de polen"|"Filtros de caja"|"Filtros hidráulicos"|"Otros repuestos";
 export type CommercialStatus="for-sale"|"quote";
 export type ProductType="individual"|"kit";
 export type Product={
@@ -9,7 +9,7 @@ export type Product={
  stock:number|null;image?:string;images:string[];status:CommercialStatus;
  type:ProductType;componentSlugs?:string[];included?:string[];
 };
-export const categories:Category[]=["Kits","Filtros de aire","Filtros de aceite","Filtros de combustible","Filtros de polen"];
+export const categories:Category[]=["Kits","Filtros de aire","Filtros de aceite","Filtros de combustible","Filtros de polen","Filtros de caja","Filtros hidráulicos","Otros repuestos"];
 export const gs=(price:number)=>"Gs. "+price.toLocaleString("es-PY");
 export const canPurchase=(p:Product)=>p.status==="for-sale"&&typeof p.price==="number"&&Number.isFinite(p.price)&&p.price>0;
 const kit=["Filtro de aire","Filtro de polen","Filtro de combustible","Filtro de aceite"];

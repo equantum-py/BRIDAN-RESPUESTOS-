@@ -44,6 +44,7 @@ jobs:
             sleep 2
           done
           if [ "$ready" -ne 1 ]; then cat /tmp/bridan-next.log; exit 1; fi
+          node scripts/filter-catalog-check.mjs
           node scripts/visual-check.mjs
           node scripts/demo-checkout-check.mjs
           node scripts/postpurchase-check.mjs

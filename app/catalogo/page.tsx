@@ -1,16 +1,28 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {products,categories} from "@/lib/products";
+import {categories} from "@/lib/products";
+import {allCatalogProducts,matchProduct} from "@/lib/filter-catalog";
 import {ProductCard} from "@/components/product-card";
 export const metadata:Metadata={title:"Catálogo de repuestos"};
-export default async function Catalog({searchParams}:{searchParams:Promise<{q?:string;categoria?:string}>}){
- const {q="",categoria=""}=await searchParams;
- const normalize=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es").trim();
- const keyword=normalize(q);
- const matches=products.filter(p=>(!categoria||p.category===categoria)&&(!keyword||[p.name,p.vehicle,p.category,p.description,p.brand,p.model||"",p.engine||"",p.manufacturerReference||"",p.type==="kit"?"kit de mantenimiento":""].some(v=>normalize(v).includes(keyword))));
- const values=["",...categories];
- const labels=["Todos","Kits de mantenimiento",...categories.filter(c=>c!=="Kits")];
+export const dynamic="force-dynamic";
+const pageSize=24;
+export default async function Catalog({searchParams}:{searchParams:Promise<{q?:string;categoria?:string;pagina?:string}>}){
+ const params=await searchParams;
+ const q=typeof params.q==="string"?params.q.trim().slice(0,200):"";
+ const categoria=typeof params.categoria==="string"?params.categoria:"";
+ const matches=(await allCatalogProducts()).filter(p=>matchProduct(p,q,categoria));
+ const pages=Math.max(1,Math.ceil(matches.length/pageSize));
+ const parsed=Number(params.pagina||1);
+ const page=Math.min(pages,Math.max(1,Number.isSafeInteger(parsed)?parsed:1));
+ const current=matches.slice((page-1)*pageSize,page*pageSize);
+ const href=(category:string,pageNumber=1)=>{
+  const query=new URLSearchParams();
+  if(q)query.set("q",q);
+  if(category)query.set("categoria",category);
+  if(pageNumber>1)query.set("pagina",String(pageNumber));
+  return "/catalogo"+(query.size?"?"+query.toString():"");
+ };
  return <div className="wrap interior"><div className="crumb"><Link href="/">Inicio</Link> / Catálogo</div><div className="page-head"><span className="eyebrow">BRIDAN REPUESTOS</span><h1>Catálogo de repuestos</h1><p>Kits y filtros para mantenimiento automotriz.</p></div>
- <div className="tabs">{values.map((c,i)=><Link key={c} href={"/catalogo"+(c?"?categoria="+encodeURIComponent(c):"")} className={categoria===c?"active":""}>{labels[i]}</Link>)}</div>
- <p className="result-count">{matches.length} producto(s) encontrados {q&&"para “"+q+"”"}</p>{matches.length?<div className="products-grid">{matches.map(p=><ProductCard product={p} key={p.slug}/>)}</div>:<div className="empty"><h2>No encontramos resultados</h2><p>Probá con “Hilux”, “Amarok”, “aire”, “polen” o “combustible”.</p><Link className="cta" href="/catalogo">Ver todos</Link></div>}<p className="disclaimer">La búsqueda por vehículo no certifica compatibilidad técnica.</p></div>;
+ <div className="tabs">{["",...categories].map(c=><Link key={c} href={href(c)} className={categoria===c?"active":""}>{c==="Kits"?"Kits de mantenimiento":c||"Todos"}</Link>)}</div>
+ <p className="result-count">{matches.length} producto(s) encontrados {q&&"para “"+q+"”"}</p>{current.length?<><div className="products-grid">{current.map(p=><ProductCard product={p} key={p.slug}/>)}</div>{pages>1&&<nav className="catalog-pagination" aria-label="Páginas del catálogo">{page>1?<Link href={href(categoria,page-1)}>Anterior</Link>:<span/>}<span>Página {page} de {pages}</span>{page<pages?<Link href={href(categoria,page+1)}>Siguiente</Link>:<span/>}</nav>}</>:<div className="empty"><h2>No encontramos resultados</h2><p>Buscá por código de catálogo, tipo de filtro o vehículo.</p><Link className="cta" href="/catalogo">Ver todos</Link></div>}<p className="disclaimer">La búsqueda por vehículo no certifica compatibilidad técnica.</p></div>;
 }

@@ -74,22 +74,22 @@ try{
  assert(await page.getByRole("heading",{name:"Kit de filtros Toyota Hilux"}).count()===1,"Ficha sin cargar");
  await page.screenshot({path:"screenshots/ficha-390.png",fullPage:true});
  await page.goto(base+"/catalogo?q=Amarok",{waitUntil:"networkidle"});
- assert(await page.locator(".product-card").count()===10,"Búsqueda Amarok incorrecta");
+ assert((await page.locator(".product-card a[href^='/producto/']").evaluateAll(links=>new Set(links.map(link=>link.getAttribute("href")).filter(href=>href&&!href.includes("/ref-"))).size))===10,"Búsqueda Amarok incorrecta");
  await page.screenshot({path:"screenshots/catalogo-390.png",fullPage:true});
  await page.goto(base,{waitUntil:"networkidle"});
  await page.getByRole("search").getByRole("textbox",{name:"Buscar repuestos"}).fill("Hilux");
  await page.getByRole("search").getByRole("button",{name:"Buscar"}).click();
  await page.waitForURL("**/catalogo?q=Hilux");
- assert(await page.locator(".product-card").count()===5,"Búsqueda header incorrecta");
+ assert((await page.locator(".product-card a[href^='/producto/']").evaluateAll(links=>new Set(links.map(link=>link.getAttribute("href")).filter(href=>href&&!href.includes("/ref-"))).size))===5,"Búsqueda header incorrecta");
  await page.goto(base+"/producto/kit-filtros-amarok-3",{waitUntil:"networkidle"});
  assert(await page.locator(".kit-component").count()===4,"Kit sin cuatro componentes");
  await page.goto(base+"/producto/filtro-polen-amarok-3",{waitUntil:"networkidle"});
  assert(await page.getByText("Consultar precio").count()>0,"No se muestra precio pendiente");
  assert(await page.getByRole("button",{name:/Agregar al carrito/}).count()===0,"Filtro sin precio permite agregar");
  await page.goto(base+"/catalogo?categoria=Filtros%20de%20polen",{waitUntil:"networkidle"});
- assert(await page.locator(".product-card").count()===3,"Categoría polen incompleta");
+ assert(await page.locator(".product-card").count()===24,"Categoría polen incompleta");
  await page.goto(base+"/catalogo?categoria=Filtros%20de%20combustible",{waitUntil:"networkidle"});
- assert(await page.locator(".product-card").count()===3,"Categoría combustible incompleta");
- console.log("OK catálogo de 18 presentaciones, kits, consultas y carrito");
+ assert(await page.locator(".product-card").count()===24,"Categoría combustible incompleta");
+ console.log("OK catálogo ampliado, 18 presentaciones originales, kits, consultas y carrito");
  await page.close();
 }finally{await browser.close()}

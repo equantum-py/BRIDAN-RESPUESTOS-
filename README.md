@@ -22,8 +22,8 @@ npm run dev
 
 ## Estado y limitaciones
 
-- **Sin PostgreSQL, administración, inventario ni pedidos persistentes.**
-- **Sin pasarela de pago ni cotizaciones reales:** botón de finalizar pedido deshabilitado intencionalmente.
+- **Administración de referencias preparada; conexión PostgreSQL dedicada pendiente de configuración.** El inventario de las presentaciones originales y los pedidos reales siguen pendientes.
+- **Sin pasarela de pago ni cotizaciones reales:** checkout exclusivamente demostrativo.
 - **Sin datos de compatibilidad validados:** el selector solo busca por nombre del vehículo, no garantiza aplicación.
 - **Sin stock verificado:** no se muestra una cifra ficticia.
 - Los costos de compra no se almacenan en el catálogo público.
@@ -32,4 +32,38 @@ npm run dev
 
 ## Próximo bloque
 
-Persistencia PostgreSQL, inventario, gestión administrativa, pedidos, validación de compatibilidades y cotizaciones B2B.
+Activación de la base propia de BRIDAN y del acceso administrativo; luego inventario, pedidos reales, validación de compatibilidades y cotizaciones B2B.
+
+## Catálogo de referencias BRIDAN
+
+Se incorporaron 873 códigos del ranking proporcionado, conservando las 18
+presentaciones anteriores. Las nuevas referencias están disponibles en
+`/catalogo` (búsqueda por código, categorías, paginación y ficha individual)
+en modalidad de consulta. No se infieren precios, existencias, compatibilidad
+ni imágenes. La cantidad vendida histórica no representa stock.
+
+### Administración persistente
+
+- `/admin`: acceso con Supabase Auth y el atributo administrativo
+  `app_metadata.bridan_admin = true`, asignado exclusivamente por un operador
+  autorizado del proyecto. Edición de nombre, categoría, descripción, precio,
+  stock y visibilidad de las nuevas referencias. Las 18 presentaciones
+  anteriores se conservan por separado hasta validar sus códigos.
+- Usar una base Supabase **dedicada a BRIDAN**; no aplicar el esquema a otros
+  sistemas. Ejecutar `supabase/catalog.sql` una sola vez. RLS restringe
+  escrituras e información de venta histórica a administradores autorizados.
+- Configurar `BRIDAN_SUPABASE_URL` y `BRIDAN_SUPABASE_PUBLISHABLE_KEY`
+  en el entorno del servidor. Sin configuración, la tienda usa el catálogo
+  inicial versionado y el panel no permite gestionar datos.
+- Para la carga inicial, ejecutar `node scripts/import-filter-catalog.mjs`
+  con `BRIDAN_SUPABASE_SERVICE_ROLE_KEY` disponible **solo en el entorno
+  privado de importación**. Es idempotente y no sobreescribe ediciones.
+  No instalar la clave privilegiada en el sitio.
+- Las unidades vendidas y el ranking exacto se mantienen fuera del
+  repositorio público. Extraer el historial del Excel mediante
+  `scripts/extract-filter-history.py`, guardar el resultado fuera del
+  repositorio y suministrar su ruta con `BRIDAN_IMPORT_HISTORY_PATH`.
+- Crear el usuario administrador en Supabase Auth y asignar el atributo
+  administrativo desde el backend; no habilitar el registro público.
+- Las referencias nuevas siguen siendo de consulta (incluso si tienen
+  precio): no alteran el carrito, el checkout o las compras demostrativas.
