@@ -26,8 +26,8 @@ try{
   await link.click();
   await page.waitForURL("**/producto/"+seed[0].slug);
   assert(await page.getByText("Código: "+seed[0].sku,{exact:true}).isVisible());
-  assert(await page.getByText("Consultar precio",{exact:true}).isVisible());
-  assert.equal(await page.getByRole("button",{name:/Agregar al carrito/}).count(),0);
+  assert(await page.locator(".detail-info").getByText("Consultar precio",{exact:true}).isVisible());
+  assert.equal(await page.locator(".detail-info").getByRole("button",{name:/Agregar al carrito/}).count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
   await page.goto(base+"/admin",{waitUntil:"networkidle"});
   assert(await page.getByRole("heading",{name:"Administración BRIDAN"}).isVisible(),"Admin setup screen unavailable");

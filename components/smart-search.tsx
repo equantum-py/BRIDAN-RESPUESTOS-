@@ -5,20 +5,12 @@ import {useEffect,useRef,useState,type FormEvent} from "react";
 import {Search,X,ArrowRight,Clock3,Package,LoaderCircle,ChevronRight} from "lucide-react";
 import {gs,categories} from "@/lib/products";
 import {SEARCH_QUERY_LIMIT,type SearchResult,type SearchMatch} from "@/lib/smart-search";
-import {ProductImage} from "./product-image";
+import {ProductCard} from "./product-card";
 
 const recentKey="bridan-search-recent-v1";
 const catalogUrl=(q:string,category?:string)=>"/catalogo?"+new URLSearchParams({...q?{q}:{},...category?{categoria:category}:{}}).toString();
 function readRecent():string[]{
  try{const value:unknown=JSON.parse(localStorage.getItem(recentKey)||"[]");return Array.isArray(value)?value.filter((v):v is string=>typeof v==="string"&&v.length>0&&v.length<=SEARCH_QUERY_LIMIT).slice(0,5):[]}catch{return []}
-}
-function SearchProduct({match,onOpen}:{match:SearchMatch;onOpen:()=>void}){
- const p=match.product;
- return <Link href={"/producto/"+p.slug} className="smart-search-product" onClick={onOpen} prefetch={false}>
-  <div className="smart-search-image"><ProductImage product={p}/></div>
-  <div className="smart-search-product-copy"><strong>{p.name}</strong>{p.sku&&<small>Código: {p.sku}</small>}{p.manufacturerReference&&<small>Ref. {p.manufacturerReference}</small>}<b>{p.price!==null?gs(p.price):"Consultar precio"}</b><small>{p.stock===null?"Consultar disponibilidad":p.stock>0?"Disponible":"Sin stock"}</small></div>
-  <ChevronRight size={16} aria-hidden="true" className="smart-search-chevron"/>
- </Link>;
 }
 export function SmartSearch(){
  const router=useRouter(),pathname=usePathname();
@@ -100,7 +92,7 @@ export function SmartSearch(){
     {pending&&<div className="smart-search-state" role="status"><LoaderCircle size={20} className="smart-search-spinner"/> Buscando…</div>}
     {error&&<div className="smart-search-state" role="alert">No pudimos consultar el catálogo.<button type="button" onClick={()=>{setError(false);setRetry(n=>n+1)}}>Reintentar</button></div>}
     {!error&&current&&<><div className="smart-search-count" role="status">{query?current.total+" resultado"+(current.total===1?"":"s"):"Según el ranking histórico disponible"}</div>
-     {current.matches.length?<div className="smart-search-grid">{current.matches.map(match=><SearchProduct key={match.product.slug} match={match} onOpen={()=>{remember(query);close()}}/>)}</div>:<div className="smart-search-empty"><Package size={28}/><strong>{query?"No encontramos coincidencias":"Todavía no hay referencias populares"}</strong>{query&&<p>Revisá el código o probá otra búsqueda.</p>}</div>}
+     {current.matches.length?<div className="smart-search-grid">{current.matches.map(match=><ProductCard key={match.product.slug} product={match.product} compact onOpen={()=>{remember(query);close()}}/>)}</div>:<div className="smart-search-empty"><Package size={28}/><strong>{query?"No encontramos coincidencias":"Todavía no hay referencias populares"}</strong>{query&&<p>Revisá el código o probá otra búsqueda.</p>}</div>}
      {current.suggestions.length>0&&<div className="smart-search-alternatives"><strong>Probá también</strong><div className="smart-search-suggestions">{current.suggestions.map(s=><button key={s} type="button" onClick={()=>choose(s)}>{s}</button>)}</div></div>}
      <Link href={query?catalogUrl(query):"/catalogo"} className="smart-search-all" prefetch={false} onClick={()=>{remember(query);close()}}>{query?"Ver todos los resultados":"Ver catálogo completo"} <ArrowRight size={17}/></Link>
     </>}

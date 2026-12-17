@@ -8,7 +8,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:900}});
   await page.goto(base,{waitUntil:"networkidle"});
   assert(await page.locator(".finder").count()===0,"Finder returned to Home");
-  assert(await page.locator(".product-card").count()===15,"Home inventory changed");
+  assert(await page.locator("#mas-vendidos .product-card").count()===20,"Home inventory changed");
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+2);
   assert(!overflow,"Horizontal overflow at "+width);
   await page.screenshot({path:"screenshots/home-"+width+".png",fullPage:true});

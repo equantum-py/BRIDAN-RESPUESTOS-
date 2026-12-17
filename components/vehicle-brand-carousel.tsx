@@ -43,7 +43,7 @@ export function VehicleBrandCarousel(){
  const render=(copy:boolean)=>brands.map(brand=>{
   const visual=<img src={source+brand.src} alt={copy?"":"Logotipo de "+brand.name} loading="lazy" decoding="async" draggable={false}/>;
   return <span className="brand-logo-item" key={brand.name}>
-   {brand.query?<Link tabIndex={copy?-1:0} href={"/catalogo?q="+encodeURIComponent(brand.query)} aria-label={copy?undefined:"Explorar repuestos "+brand.name}>{visual}</Link>:<span className="brand-logo-static" title={brand.name}>{visual}</span>}
+   {brand.query?<Link tabIndex={copy?-1:0} href={"/catalogo?vehiculo="+encodeURIComponent(brand.query)} aria-label={copy?undefined:"Explorar repuestos "+brand.name}>{visual}</Link>:<span className="brand-logo-static" title={brand.name}>{visual}</span>}
   </span>;
  });
  return <section className="brand-marquee-section" aria-labelledby="brand-marquee-title" id="vehiculo">

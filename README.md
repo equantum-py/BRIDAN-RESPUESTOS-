@@ -86,3 +86,23 @@ habilita Supabase. Las últimas cinco búsquedas realizadas se conservan
 estadísticas comerciales ni se infieren existencias, imágenes o equivalencias.
 El contrato `SearchEvent` permite integrar posteriormente eventos de búsqueda,
 cero resultados, apertura y conversión a un adaptador administrativo autorizado.
+
+## Rediseño comercial
+
+Home, catálogo y ficha comparten `ProductCard`, con variante compacta
+para Smart Search. La Home usa hasta 20 referencias del orden histórico
+de importación y hasta 15 por carrusel de categoría, sin mostrar unidades
+vendidas ni repetir referencias entre secciones. El catálogo pagina de
+24 en 24 y combina filtros respaldados por los datos públicos; los campos
+sin información (fabricante, año, disponibilidad) no se presentan como
+filtros confirmados. Las asociaciones vehiculares requieren confirmación.
+Las fichas muestran galería y ampliación únicamente si existen fotografías
+reales, y conservan ilustraciones identificadas como tales. La navegación
+inferior mobile integra Smart Search y no aparece en carrito/checkout.
+Las 873 referencias importadas y 18 presentaciones originales se reutilizan
+sin cambios; el checkout sigue siendo demostrativo.
+
+La regresión visual `scripts/visual-check.mjs` cubre Home, catálogo y ficha
+en 360/390/430/768/1024/1440 px, ranking, filtros, orden, carouseles, ausencia
+de desbordamiento, cantidad y carrito. Las pruebas existentes de búsqueda,
+catálogo y checkout completan la validación.
