@@ -67,3 +67,22 @@ ni imágenes. La cantidad vendida histórica no representa stock.
   administrativo desde el backend; no habilitar el registro público.
 - Las referencias nuevas siguen siendo de consulta (incluso si tienen
   precio): no alteran el carrito, el checkout o las compras demostrativas.
+
+## Smart Search — bloque 1
+
+El encabezado y el catálogo comparten el motor determinista de
+`lib/smart-search.ts`. La API `/api/search?q=...` usa exclusivamente el
+catálogo público existente (873 referencias + 18 presentaciones), sin
+dependencias nuevas ni servicios de IA. Reconoce códigos, prefijos, frases,
+sinónimos, errores de una edición, modelo/marca, año y motorización. Los
+resultados por vehículo son coincidencias textuales; no certifican
+compatibilidad. El orden público de importación desempata coincidencias
+iguales; las unidades y el ranking exacto privados nunca se exponen.
+La API limita la consulta a 160 caracteres y muestra hasta ocho resultados;
+la página de catálogo conserva la paginación y filtros por categoría.
+El índice se reutiliza por proceso y se actualiza cada 15 segundos si se
+habilita Supabase. Las últimas cinco búsquedas realizadas se conservan
+únicamente en el dispositivo, con opción de borrado. No se registran
+estadísticas comerciales ni se infieren existencias, imágenes o equivalencias.
+El contrato `SearchEvent` permite integrar posteriormente eventos de búsqueda,
+cero resultados, apertura y conversión a un adaptador administrativo autorizado.
