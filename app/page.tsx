@@ -18,12 +18,13 @@ export default async function Home(){
  const all=await allCatalogProducts();
  const best=all.filter(p=>p.sku&&p.slug.startsWith("ref-")).slice(0,20);
  return <div className="commercial-home need-home">
- <section aria-labelledby="home-title" style={{background:"#071C2E",color:"#fff"}}>
+ <section className="masterparts-home-hero" aria-labelledby="home-title" style={{background:"#071C2E",color:"#fff"}}>
+  <style>{`@media(min-width:768px){.masterparts-home-hero{display:flex;flex-direction:column}.masterparts-home-hero>.masterparts-home-search{order:-1}.masterparts-home-search{padding-top:12px!important;padding-bottom:12px!important}}`}</style>
   <picture style={{display:"block"}}>
    <source media="(max-width: 767px)" srcSet="/banners/masterparts-home-mobile.webp"/>
    <img src="/banners/masterparts-home-desktop.webp" alt="MASTERPARTS — Repuestos y filtros" fetchPriority="high" width={1920} height={640} style={{display:"block",width:"100%",height:"auto"}}/>
   </picture>
-  <div className="wrap" style={{paddingTop:16,paddingBottom:20}}>
+  <div className="wrap masterparts-home-search" style={{paddingTop:16,paddingBottom:20}}>
    <div style={{maxWidth:760,margin:"0 auto"}}>
     <h1 id="home-title" style={{fontSize:"clamp(16px,2vw,22px)",fontWeight:500,margin:"0 0 10px",color:"#fff"}}>Encontrá el repuesto para tu vehículo</h1>
     <SmartSearch hero/>
