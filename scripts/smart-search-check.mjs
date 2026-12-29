@@ -12,7 +12,7 @@ async function search(q){
  return result;
 }
 const popular=await search("");
-assert.equal(popular.total,891);
+assert.equal(popular.total,890);
 assert.equal(popular.matches[0].product.sku,"JFO0210/1");
 const cases=[
  ["JFO0210/1",r=>r.matches[0]?.product.sku==="JFO0210/1"&&r.matches[0]?.reason==="exact-code"],

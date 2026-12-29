@@ -36,8 +36,7 @@ Activación de la base propia de BRIDAN y del acceso administrativo; luego inven
 
 ## Catálogo de referencias BRIDAN
 
-Se incorporaron 873 códigos del ranking proporcionado, conservando las 18
-presentaciones anteriores. Las nuevas referencias están disponibles en
+El catálogo oficial unificado del 28/12/2026 incluye 879 referencias con código (873 del ranking previo y seis nuevas) y 11 presentaciones sin SKU con referencias internas BRD-INT-0001 a BRD-INT-0011. Se conservaron los seis precios demostrativos de BRIDAN cuya presentación coincide; el resto permanece como consulta. Las nuevas referencias están disponibles en
 `/catalogo` (búsqueda por código, categorías, paginación y ficha individual)
 en modalidad de consulta. No se infieren precios, existencias, compatibilidad
 ni imágenes. La cantidad vendida histórica no representa stock.
@@ -47,8 +46,7 @@ ni imágenes. La cantidad vendida histórica no representa stock.
 - `/admin`: acceso con Supabase Auth y el atributo administrativo
   `app_metadata.bridan_admin = true`, asignado exclusivamente por un operador
   autorizado del proyecto. Edición de nombre, categoría, descripción, precio,
-  stock y visibilidad de las nuevas referencias. Las 18 presentaciones
-  anteriores se conservan por separado hasta validar sus códigos.
+  stock y visibilidad de las nuevas referencias. Las 11 presentaciones sin SKU se identifican con códigos internos provisionales; validar sus códigos reales antes de comercializar.
 - Usar una base Supabase **dedicada a BRIDAN**; no aplicar el esquema a otros
   sistemas. Ejecutar `supabase/catalog.sql` una sola vez. RLS restringe
   escrituras e información de venta histórica a administradores autorizados.
@@ -65,14 +63,14 @@ ni imágenes. La cantidad vendida histórica no representa stock.
   repositorio y suministrar su ruta con `BRIDAN_IMPORT_HISTORY_PATH`.
 - Crear el usuario administrador en Supabase Auth y asignar el atributo
   administrativo desde el backend; no habilitar el registro público.
-- Las referencias nuevas siguen siendo de consulta (incluso si tienen
+- Las referencias con código siguen siendo de consulta (incluso si tienen
   precio): no alteran el carrito, el checkout o las compras demostrativas.
 
 ## Smart Search — bloque 1
 
 El encabezado y el catálogo comparten el motor determinista de
 `lib/smart-search.ts`. La API `/api/search?q=...` usa exclusivamente el
-catálogo público existente (873 referencias + 18 presentaciones), sin
+catálogo público existente (879 referencias + 11 presentaciones), sin
 dependencias nuevas ni servicios de IA. Reconoce códigos, prefijos, frases,
 sinónimos, errores de una edición, modelo/marca, año y motorización. Los
 resultados por vehículo son coincidencias textuales; no certifican
@@ -99,8 +97,7 @@ filtros confirmados. Las asociaciones vehiculares requieren confirmación.
 Las fichas muestran galería y ampliación únicamente si existen fotografías
 reales, y conservan ilustraciones identificadas como tales. La navegación
 inferior mobile integra Smart Search y no aparece en carrito/checkout.
-Las 873 referencias importadas y 18 presentaciones originales se reutilizan
-sin cambios; el checkout sigue siendo demostrativo.
+Las 879 referencias del Excel y 11 presentaciones con referencia interna componen las 890 presentaciones del catálogo; el checkout sigue siendo demostrativo.
 
 La regresión visual `scripts/visual-check.mjs` cubre Home, catálogo y ficha
 en 360/390/430/768/1024/1440 px, ranking, filtros, orden, carouseles, ausencia

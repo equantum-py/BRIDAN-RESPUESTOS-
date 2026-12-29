@@ -41,7 +41,7 @@ try{
   }
   await page.goto(base+"/catalogo",{waitUntil:"networkidle"});
   assert.equal(await page.locator(".commercial-catalog .product-card").count(),24);
-  assert.match(await page.locator(".result-count").innerText(),/891 producto/);await overflow();
+  assert.match(await page.locator(".result-count").innerText(),/890 producto/);await overflow();
   await page.screenshot({path:"screenshots/redesign-catalogo-"+width+".png",fullPage:width===1440||width===390});
   if(width<768)await page.getByRole("button",{name:"Filtrar",exact:true}).click();
   await page.locator('select[name="categoria"]').selectOption("Filtros de aceite");
