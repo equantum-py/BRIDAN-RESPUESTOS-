@@ -19,12 +19,11 @@ export default async function Home(){
  const best=all.filter(p=>p.sku&&p.slug.startsWith("ref-")).slice(0,20);
  return <div className="commercial-home need-home">
  <section className="masterparts-home-hero" aria-label="MASTERPARTS" style={{background:"#071C2E",color:"#fff"}}>
-  <style>{`@media(min-width:768px){.masterparts-search-band{position:sticky;top:0;z-index:30;box-shadow:0 3px 10px #0002}.masterparts-home-search{padding-top:12px!important;padding-bottom:12px!important}}`}</style>
+  <style>{`@media(min-width:768px){.masterparts-home-hero{position:relative}.masterparts-search-band{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:5;background:transparent!important}.masterparts-home-search{padding-top:0!important;padding-bottom:0!important}.masterparts-home-search h1,.masterparts-home-search .smart-search-frequent{ text-shadow:0 1px 5px #071C2E}}`}</style>
   <picture style={{display:"block"}}>
    <source media="(max-width: 767px)" srcSet="/banners/masterparts-home-mobile.webp"/>
    <img src="/banners/masterparts-home-desktop.webp" alt="MASTERPARTS — Repuestos y filtros" fetchPriority="high" width={1920} height={640} style={{display:"block",width:"100%",height:"auto"}}/>
   </picture>
- </section>
  <section className="masterparts-search-band" aria-labelledby="home-title" style={{background:"#071C2E",color:"#fff"}}>
   <div className="wrap masterparts-home-search" style={{paddingTop:16,paddingBottom:20}}>
    <div style={{maxWidth:760,margin:"0 auto"}}>
@@ -32,6 +31,7 @@ export default async function Home(){
     <SmartSearch hero/>
    </div>
   </div>
+ </section>
  </section>
  <div className="benefits"><div className="wrap benefit-list">
   <div><Truck aria-hidden="true"/><span><b>Atención en Paraguay</b><small>Entrega a confirmar</small></span></div>
