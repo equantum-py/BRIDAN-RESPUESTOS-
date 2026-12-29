@@ -45,14 +45,15 @@ export default async function Home(){
     <strong className="need-label-desktop">{title}</strong><strong className="need-label-mobile">{mobile}</strong><span className="need-arrow"><ArrowRight size={17}/></span>
    </Link>)}</div>
   </section>
-  <section className="need-solutions" aria-label="Soluciones de mantenimiento">
-   <article className="need-promo need-kits" id="kits"><div className="need-promo-art" aria-hidden="true"/><div className="need-promo-copy"><h2>Kits de mantenimiento</h2><p>Todo lo que tu vehículo necesita en un solo kit.</p><Link className="cta" href={categoryHref("Kits")}>Ver kits disponibles <ArrowRight size={15}/></Link></div></article>
-   <article className="need-promo need-workshop"><div className="need-promo-art" aria-hidden="true"/><div className="need-promo-copy"><h2>¿Tenés un taller mecánico?</h2><p>Cotizaciones y asesoramiento técnico.</p><Link className="cta" href="/talleres">Solicitar atención comercial <ArrowRight size={15}/></Link></div></article>
-  </section>
+
   <div className="need-bottom">
    {best.length>0&&<section className="commercial-shelf need-popular" id="mas-vendidos"><div className="section-heading"><h2>Los más vendidos</h2><Link href="/catalogo?orden=vendidos" className="section-link">Ver todos <ArrowRight size={16}/></Link></div><CommercialCarousel kind="filters" label="Los más vendidos" controls><div className="products-grid">{best.map(p=><ProductCard key={p.slug} product={p}/>)}</div></CommercialCarousel></section>}
    <VehicleBrandCarousel compact/>
   </div>
+  <section className="need-solutions" style={{marginTop:24,marginBottom:12}} aria-label="Soluciones de mantenimiento">
+   <article className="need-promo need-kits" id="kits"><div className="need-promo-art" aria-hidden="true"/><div className="need-promo-copy"><h2>Kits de mantenimiento</h2><p>Todo lo que tu vehículo necesita en un solo kit.</p><Link className="cta" href={categoryHref("Kits")}>Ver kits disponibles <ArrowRight size={15}/></Link></div></article>
+   <article className="need-promo need-workshop"><div className="need-promo-art" aria-hidden="true"/><div className="need-promo-copy"><h2>¿Tenés un taller mecánico?</h2><p>Cotizaciones y asesoramiento técnico.</p><Link className="cta" href="/talleres">Solicitar atención comercial <ArrowRight size={15}/></Link></div></article>
+  </section>
  </div>
  </div>;
 }
