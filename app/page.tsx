@@ -18,12 +18,14 @@ export default async function Home(){
  const all=await allCatalogProducts();
  const best=all.filter(p=>p.sku&&p.slug.startsWith("ref-")).slice(0,20);
  return <div className="commercial-home need-home">
- <section className="need-hero" aria-labelledby="home-title">
-  <div className="need-hero-art" aria-hidden="true"/>
-  <div className="wrap need-hero-inner">
-   <div className="need-hero-copy">
-    <h1 id="home-title">Repuestos y filtros para <em>tu vehículo</em></h1>
-    <p>Encontrá el repuesto correcto, rápido y sin complicaciones.</p>
+ <section aria-labelledby="home-title" style={{background:"#071C2E",color:"#fff"}}>
+  <picture style={{display:"block"}}>
+   <source media="(max-width: 767px)" srcSet="/banners/masterparts-home-mobile.webp"/>
+   <img src="/banners/masterparts-home-desktop.webp" alt="MASTERPARTS — Repuestos y filtros" fetchPriority="high" width={1920} height={640} style={{display:"block",width:"100%",height:"auto"}}/>
+  </picture>
+  <div className="wrap" style={{paddingTop:16,paddingBottom:20}}>
+   <div style={{maxWidth:760,margin:"0 auto"}}>
+    <h1 id="home-title" style={{fontSize:"clamp(16px,2vw,22px)",fontWeight:500,margin:"0 0 10px",color:"#fff"}}>Encontrá el repuesto para tu vehículo</h1>
     <SmartSearch hero/>
    </div>
   </div>
